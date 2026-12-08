@@ -1,328 +1,78 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جهان‌نما | دایرةالمعارف جامع اطلاعات عمومی</title>
-    <meta name="description" content="جهان‌نما، مرجع کامل اطلاعات عمومی در مورد حیوانات، گیاهان، نجوم، فیزیک، تاریخ ایران و جهان، روانشناسی، هنر و مشاهیر.">
-    
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    
-    <style>
-        :root {
-            --primary: #4f46e5; --primary-light: #818cf8; --bg-body: #f8fafc;
-            --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border: #e2e8f0;
-            --c-nature: #10b981; --c-space: #8b5cf6; --c-history: #f59e0b;
-            --c-psychology: #ec4899; --c-culture: #ef4444; --c-science: #06b6d4; --c-people: #6366f1;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
-        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.8; }
-        a { text-decoration: none; color: inherit; }
-
-        /* هدر */
-        header {
-            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
-        .header-top {
-            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
-        }
-        .logo { font-size: 1.7rem; font-weight: 900; background: linear-gradient(45deg, var(--primary), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
-        .search-box { display: flex; align-items: center; background: #f1f5f9; border-radius: 30px; padding: 10px 20px; width: 100%; max-width: 450px; border: 1px solid var(--border); }
-        .search-box input { border: none; background: transparent; outline: none; width: 100%; font-family: inherit; font-size: 1rem; }
-        
-        .category-nav { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; padding: 12px 20px; }
-        .category-nav::-webkit-scrollbar { display: none; }
-        .category-nav ul { display: flex; gap: 25px; max-width: 1200px; margin: 0 auto; }
-        .category-nav a { font-weight: 600; font-size: 0.95rem; color: var(--text-muted); cursor: pointer; }
-        
-        /* هیرو */
-        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4f46e5 100%); color: white; text-align: center; padding: 100px 20px; }
-        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 900; }
-        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; opacity: 0.9; }
-        
-        /* بخش‌ها و کارت‌ها */
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 30px; border-right: 6px solid var(--primary); padding-right: 15px; }
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
-        .card { background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer; display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
-        .bg-nature { background: linear-gradient(135deg, #059669, #34d399); }
-        .bg-space { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
-        .bg-history { background: linear-gradient(135deg, #b45309, #fbbf24); }
-        .bg-psychology { background: linear-gradient(135deg, #be185d, #f472b6); }
-        .bg-culture { background: linear-gradient(135deg, #b91c1c, #f87171); }
-        .bg-science { background: linear-gradient(135deg, #0e7490, #22d3ee); }
-        .bg-people { background: linear-gradient(135deg, #4338ca, #818cf8); }
-        .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-content h3 { font-size: 1.3rem; margin-bottom: 10px; }
-        .card-content p { font-size: 0.95rem; color: var(--text-muted); flex-grow: 1; margin-bottom: 20px; }
-        .card-link { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
-        
-        /* بخش تبلیغات */
-        .ad-banner { background: linear-gradient(to right, #fefce8, #fef3c7); border: 2px dashed #f59e0b; border-radius: 16px; text-align: center; padding: 40px; margin: 50px 0; color: #92400e; font-weight: 800; font-size: 1.1rem; }
-
-        /* بخش مقاله باز شده (Modal) */
-        #article-view { display: none; padding: 40px 20px; background: #fff; min-height: 80vh; }
-        .article-container { max-width: 800px; margin: 0 auto; }
-        .back-btn { display: inline-block; background: #f1f5f9; padding: 10px 20px; border-radius: 8px; font-weight: bold; margin-bottom: 30px; cursor: pointer; border: 1px solid var(--border); }
-        .back-btn:hover { background: #e2e8f0; }
-        .article-content h1 { font-size: 2.2rem; margin-bottom: 20px; color: var(--primary); }
-        .article-content p { margin-bottom: 20px; color: #334155; text-align: justify; font-size: 1.05rem; }
-        .article-content h2 { font-size: 1.5rem; margin: 30px 0 15px; color: #1e293b; }
-
-        /* فوتر */
-        footer { background: #020617; color: #94a3b8; padding: 60px 20px 30px; text-align: center; }
-        footer h2 { color: white; margin-bottom: 15px; font-size: 1.8rem; }
-        .creator-credit { border-top: 1px solid #1e293b; padding-top: 25px; margin-top: 20px; font-size: 1rem; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .creator-name { font-size: 1.2rem; font-weight: 800; background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; direction: ltr; }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .header-top { flex-direction: column; }
-        }
-    </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهان‌نما | دانشنامه جامع اطلاعات عمومی</title>
+<meta name="description" content="دانشنامه فارسی جهان‌نما؛ مقاله‌های آموزشی درباره طبیعت، جانوران، گیاهان، نجوم، تاریخ ایران و جهان، علوم، فناوری، روانشناسی و هنر.">
+<meta name="keywords" content="جهان نما, دانشنامه, اطلاعات عمومی, طبیعت, تاریخ ایران, نجوم, فیزیک, روانشناسی, فناوری">
+<meta name="theme-color" content="#172554">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{--p:#4f46e5;--ink:#172033;--muted:#64748b;--bg:#f5f7fb;--line:#e5eaf2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}a{text-decoration:none;color:inherit}button,input{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:10;border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0}.logo{font-size:1.6rem;font-weight:900;color:var(--p)}.logo small{display:block;font-size:.7rem;color:var(--muted);font-weight:400}.search{display:flex;gap:8px;background:#f1f4fa;border:1px solid var(--line);border-radius:30px;padding:8px 15px;width:min(440px,100%)}.search input{border:0;outline:0;background:transparent;width:100%}.nav{display:flex;gap:7px;overflow:auto;padding:0 0 12px}.nav button{border:0;background:transparent;padding:7px 13px;border-radius:20px;white-space:nowrap;cursor:pointer;color:#475569}.nav button.active,.nav button:hover{background:#e9eaff;color:var(--p)}
+.hero{background:radial-gradient(circle at 15% 20%,#6366f1,transparent 30%),linear-gradient(120deg,#0f172a,#1e3a8a 65%,#4338ca);color:white;padding:70px 0}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.5;margin:0 0 12px}.hero p{max-width:760px;color:#e0e7ff}.tags{display:flex;gap:9px;flex-wrap:wrap}.tags span{border:1px solid #ffffff55;background:#ffffff15;padding:4px 12px;border-radius:20px;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-22px}.stat{background:white;border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px;box-shadow:0 8px 25px #0f172a0b}.stat b{display:block;color:var(--p);font-size:1.3rem}.stat span{font-size:.85rem;color:var(--muted)}
+main{padding:35px 0 65px}.heading{display:flex;justify-content:space-between;align-items:end;margin:30px 0 17px}.heading h2{margin:0;border-right:5px solid var(--p);padding-right:12px;font-size:1.5rem}.heading p{margin:0;color:var(--muted);font-size:.9rem}.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.cat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;text-align:right;cursor:pointer}.cat:hover,.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0f172a12}.cat b{display:block}.cat small{color:var(--muted)}.cat span{font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;min-height:260px}.cover{height:105px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#818cf8);font-size:3rem;color:white}.body{padding:17px;display:flex;flex-direction:column;flex:1}.pill{font-size:.75rem;color:var(--p);background:#eef0ff;border-radius:20px;padding:3px 10px;align-self:flex-start}.body h3{font-size:1.05rem;margin:8px 0 4px}.body p{font-size:.9rem;color:var(--muted);margin:0 0 13px}.read{margin-top:auto;color:var(--p);font-weight:800}.ad{margin:35px 0;padding:24px;text-align:center;border:2px dashed #eab308;border-radius:15px;background:#fffbeb;color:#854d0e}
+#article{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,40px)}.back{border:0;background:#eef2ff;color:#3730a3;border-radius:9px;padding:8px 15px;cursor:pointer;font-weight:bold}.article-title{font-size:clamp(1.7rem,4vw,2.4rem);color:#292477;line-height:1.5}.meta{color:var(--muted);font-size:.85rem}.content{max-width:850px}.content h2{font-size:1.35rem;color:#312e81;margin:26px 0 7px}.content p{text-align:justify;color:#334155;margin:0 0 13px}.content ul{color:#334155}.note{background:#f1f5f9;border-right:4px solid #818cf8;padding:13px 16px;border-radius:9px;margin:20px 0}.related{display:flex;gap:8px;flex-wrap:wrap}.related button{border:1px solid var(--line);background:#f8fafc;padding:7px 12px;border-radius:18px;cursor:pointer}.empty{grid-column:1/-1;background:white;text-align:center;padding:30px;border-radius:15px;color:var(--muted)}
+footer{background:#0b1227;color:#cbd5e1;text-align:center;padding:40px 0 25px}footer h2{color:white}.credit{border-top:1px solid #29334b;margin-top:22px;padding-top:18px}.credit b{direction:ltr;display:inline-block;color:#c4b5fd}
+@media(max-width:850px){.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.top{flex-direction:column}.search{width:100%}.grid,.cats{grid-template-columns:1fr}.heading{display:block}.heading p{margin-top:5px}}
+</style></head>
 <body>
-
-    <!-- بخش اصلی سایت -->
-    <div id="main-view">
-        <header>
-            <div class="header-top">
-                <div class="logo" onclick="goHome()">🌍 جهان‌نما</div>
-                <div class="search-box">
-                    <span style="margin-left: 10px; color: #64748b;">🔍</span>
-                    <input type="text" placeholder="جستجو در جهان‌نما...">
-                </div>
-            </div>
-            <nav class="category-nav">
-                <ul>
-                    <li><a onclick="goHome()">خانه</a></li>
-                    <li><a onclick="openArticle('wildlife')">طبیعت و کیهان</a></li>
-                    <li><a onclick="openArticle('history-iran')">تاریخ و تمدن</a></li>
-                    <li><a onclick="openArticle('physics')">علم و فناوری</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <section class="hero">
-            <h1>به دایرةالمعارف جهان‌نما خوش آمدید</h1>
-            <p>در اینجا مرزهای دانش را در می‌نوردیم؛ از عمق اقیانوس‌ها تا اسرار کهکشان‌ها، تاریخ بشریت و روانشناسی ذهن.</p>
-        </section>
-
-        <div class="container">
-            <h2 class="section-title">طبیعت و کیهان</h2>
-            <div class="grid-cards">
-                <div class="card" onclick="openArticle('wildlife')">
-                    <div class="card-img bg-nature">🦁</div>
-                    <div class="card-content">
-                        <h3>حیات وحش و جانوران</h3>
-                        <p>کاوش در دنیای گونه‌های نادر، رفتارهای پیچیده حیوانات و اکوسیستم‌های شگفت‌انگیز.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('plants')">
-                    <div class="card-img bg-nature">🌿</div>
-                    <div class="card-content">
-                        <h3>دنیای شگفت‌انگیز گیاهان</h3>
-                        <p>از خواص درمانی گیاهان دارویی تا رازهای بقای درختان کهنسال.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('space')">
-                    <div class="card-img bg-space">🪐</div>
-                    <div class="card-content">
-                        <h3>ستاره‌ها و کیهان</h3>
-                        <p>سفری به اعماق فضا؛ از منظومه شمسی تا اسرار سیاه‌چاله‌ها.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ad-banner">
-                ✨ فضای تبلیغاتی شما (برای تغییر، کد index.html را ویرایش کنید) ✨
-            </div>
-
-            <h2 class="section-title">تاریخ و جامعه</h2>
-            <div class="grid-cards">
-                <div class="card" onclick="openArticle('history-iran')">
-                    <div class="card-img bg-history">🏛️</div>
-                    <div class="card-content">
-                        <h3>تمدن‌های باستانی ایران</h3>
-                        <p>از شکوه هخامنشیان و کتیبه‌های داریوش تا هنر و معماری بی‌نظیر ساسانیان.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('history-world')">
-                    <div class="card-img bg-history">🌍</div>
-                    <div class="card-content">
-                        <h3>رویدادهای مهم جهانی</h3>
-                        <p>مروری بر جنگ‌های جهانی، انقلاب‌های صنعتی و تحولات سیاسی قرن بیستم.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('culture')">
-                    <div class="card-img bg-culture">🎭</div>
-                    <div class="card-content">
-                        <h3>هنر و ادبیات</h3>
-                        <p>آشنایی با شاهنامه فردوسی، موسیقی کلاسیک و بزرگترین شاعران جهان.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-            </div>
-
-            <h2 class="section-title">علم و انسان</h2>
-            <div class="grid-cards">
-                <div class="card" onclick="openArticle('psychology')">
-                    <div class="card-img bg-psychology">🧠</div>
-                    <div class="card-content">
-                        <h3>روانشناسی و اخلاق</h3>
-                        <p>شناخت مغز انسان، نظریه‌های فروید و یونگ و مبانی فلسفه اخلاقیات.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('physics')">
-                    <div class="card-img bg-science">🔬</div>
-                    <div class="card-content">
-                        <h3>فیزیک و قوانین جهان</h3>
-                        <p>از نسبیت انیشتین تا مکانیک کوانتومی و شگفتی‌های دنیای مولکول‌ها.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-                <div class="card" onclick="openArticle('people')">
-                    <div class="card-img bg-people">👨‍💻</div>
-                    <div class="card-content">
-                        <h3>مشاهیر و فناوری</h3>
-                        <p>زندگی‌نامه دانشمندانی مثل نیوتن و تسلا، و آینده هوش مصنوعی.</p>
-                        <span class="card-link">مشاهده مقاله ←</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- بخش نمایش مقاله (به صورت مخفی) -->
-    <div id="article-view">
-        <div class="article-container">
-            <span class="back-btn" onclick="goHome()">← بازگشت به صفحه اصلی</span>
-            <div id="article-content" class="article-content">
-                <!-- محتوا اینجا بارگذاری می‌شود -->
-            </div>
-        </div>
-    </div>
-
-    <!-- فوتر -->
-    <footer>
-        <h2>جهان‌نما</h2>
-        <p>پنجره‌ای جامع به سوی دانستنی‌ها، فرهنگ و شگفتی‌های بی‌پایان دنیای اطراف ما.</p>
-        <div class="creator-credit">
-            <span>طراحی، توسعه و مدیریت محتوا:</span>
-            <span class="creator-name">Omid Motavalli Habibi</span>
-            <span style="font-size: 0.8rem; margin-top: 10px; color: #64748b;">تمامی حقوق محفوظ است © ۲۰۲۴</span>
-        </div>
-    </footer>
-
-    <!-- اسکریپت جادویی برای باز کردن مقالات -->
-    <script>
-        // دیتابیس مقالات (اطلاعات همه ۹ کارت اینجاست)
-        const articles = {
-            'wildlife': `
-                <h1>شگفتی‌های حیات وحش</h1>
-                <p>کره زمین خانه میلیون‌ها گونه جانوری است که هر کدام سازگاری‌های منحصر به فردی برای بقا در محیط خود دارند. از اعماق تاریک اقیانوس‌ها تا قله‌های یخ‌زده، حیات وحش همواره منبع الهام و شگفتی برای انسان بوده است.</p>
-                <h2>۱. شکارچیان قهار و استراتژی‌های بقا</h2>
-                <p>در دنیای حیوانات، بقا به معنای شکار کردن یا شکار نشدن است. حیواناتی مانند شیر و پلنگ با استفاده از قدرت بدنی و کمین کردن، شکار می‌کنند. در مقابل، حیواناتی مثل آهو با سرعت بالا از خود دفاع می‌کنند. این تعادل دقیق، چرخه طبیعی زندگی را حفظ می‌کند.</p>
-                <h2>۲. هوش و رفتارهای پیچیده اجتماعی</h2>
-                <p>برخی از حیوانات هوش بسیار بالایی دارند. دلفین‌ها و شامپانزه‌ها نه تنها از ابزار استفاده می‌کنند، بلکه توانایی یادگیری زبان‌های نمادین را نیز دارند. حیواناتی مانند مورچه‌ها در جوامع بسیار منظمی زندگی می‌کنند.</p>
-            `,
-            'plants': `
-                <h1>دنیای شگفت‌انگیز گیاهان</h1>
-                <p>گیاهان ستون فقرات حیات روی زمین هستند. آن‌ها با فتوسنتز، اکسیژنی که ما تنفس می‌کنیم را تولید می‌کنند و منبع اصلی غذای تمام زنجیره‌های غذایی هستند.</p>
-                <h2>۱. گیاهان دارویی</h2>
-                <p>از هزاران سال پیش، انسان‌ها از گیاهان برای درمان بیماری‌ها استفاده می‌کردند. گیاهانی مانند آلوئه‌ورا برای التیام سوختگی و زعفران برای بهبود خلق‌وخو کاربرد داشته‌اند. امروزه علم مدرن بسیاری از این خواص را تایید کرده است.</p>
-                <h2>۲. درختان کهنسال</h2>
-                <p>برخی درختان هزاران سال عمر می‌کنند. درختان سکویا در کالیفرنیا از بلندترین موجودات زنده روی زمین هستند و می‌توانند آتش‌سوزی‌های شدید را پشت سر بگذارند.</p>
-            `,
-            'space': `
-                <h1>ستاره‌ها و کیهان</h1>
-                <p>کیهان با وسعتی فراتر از تصور، خانه میلیاردها کهکشان است. کهکشان راه شیری ما تنها یکی از این جزایر کیهانی است که در آن بیش از ۱۰۰ میلیارد ستاره می‌درخشد.</p>
-                <h2>۱. سیاه‌چاله‌ها</h2>
-                <p>سیاه‌چاله‌ها مناطقی از فضا هستند که گرانش آن‌ها به قدری قوی است که هیچ چیز، حتی نور هم نمی‌تواند از آن‌ها فرار کند. آن‌ها زمانی تشکیل می‌شوند که ستاره‌های بسیار پرجرم در پایان عمر خود منفجر می‌شوند.</p>
-                <h2>۲. جستجوی حیات فرازمینی</h2>
-                <p>با کشف سیارات خارج از منظومه شمسی (Exoplanets)، دانشمندان به دنبال سیاراتی در "منطقه قابل سکونت" هستند؛ جایی که آب مایع می‌تواند وجود داشته باشد و شاید میزبان حیات باشد.</p>
-            `,
-            'history-iran': `
-                <h1>تمدن‌های باستانی ایران</h1>
-                <p>ایران زمین با تاریخی چند هزار ساله، یکی از گهواره‌های تمدن بشری است. از تمدن شهر سوخته در سیستان تا امپراتوری‌های بزرگ، این سرزمین همواره پل ارتباطی شرق و غرب بوده است.</p>
-                <h2>۱. امپراتوری هخامنشی</h2>
-                <p>کوروش بزرگ با پایه‌گذاری این امپراتوری، برای اولین بار در تاریخ، منشور حقوق بشر را به ثبت رساند. تخت جمشید، پایتخت باشکوه آن‌ها، نشان‌دهنده هنر و معماری بی‌نظیر ایرانیان باستان است.</p>
-                <h2>۲. دوران ساسانیان</h2>
-                <p>ساسانیان آخرین امپراتوری ایران پیش از اسلام بودند. آن‌ها در علم، معماری (مانند طاق کسری) و ادبیات پیشرفت‌های چشمگیری داشتند و بر گسترش آیین زرتشتی تاکید کردند.</p>
-            `,
-            'history-world': `
-                <h1>رویدادهای مهم جهانی</h1>
-                <p>تاریخ جهان پر از فراز و نشیب‌هایی است که مسیر بشریت را برای همیشه تغییر داده‌اند. از اختراع چاپ تا انقلاب‌های صنعتی و دیجیتالی.</p>
-                <h2>جنگ‌های جهانی</h2>
-                <p>جنگ جهانی اول و دوم بزرگترین درگیری‌های تاریخ بشر بودند که مرزهای سیاسی جهان را تغییر دادند و باعث پیشرفت‌های سریع در فناوری و پزشکی شدند، اما هزینه‌های انسانی جبران‌ناپذیری بر جای گذاشتند.</p>
-                <h2>عصر فضا</h2>
-                <p>رقابت فضایی بین آمریکا و شوروی در قرن بیستم منجر به فرود انسان روی ماه شد و آغازگر کاوش‌های مدرن ما در فضا بود.</p>
-            `,
-            'culture': `
-                <h1>هنر و ادبیات</h1>
-                <p>هنر زبان مشترک بشریت است. از نقاشی‌های غارنشینان تا شاهکارهای رنسانس، انسان همواره تلاش کرده احساسات و اندیشه‌های خود را از طریق هنر بیان کند.</p>
-                <h2>شاهنامه فردوسی</h2>
-                <p>حکیم ابوالقاسم فردوسی، با سرودن شاهنامه، نه تنها بزرگترین اثر حماسی ایران را خلق کرد، بلکه با زنده نگه داشتن زبان فارسی، نقش بی‌بدیلی در حفظ هویت ملی ایرانیان ایفا کرد.</p>
-                <h2>موسیقی کلاسیک</h2>
-                <p>آهنگسازانی مانند بتهوون و موتسارت با خلق سمفونی‌های جاودانه، ساختارهای پیچیده‌ای از صدا و احساس را به وجود آوردند که قرن‌ها بعد هنوز الهام‌بخش هستند.</p>
-            `,
-            'psychology': `
-                <h1>روانشناسی و اخلاق</h1>
-                <p>ذهن انسان پیچیده‌ترین ساختار شناخته شده در کائنات است. روانشناسی تلاش می‌کند تا رفتار، افکار و احساسات ما را درک کند.</p>
-                <h2>نظریه‌های فروید و یونگ</h2>
-                <p>زیگموند فروید با معرفی مفاهیمی مثل ناخودآگاه و رویاها، انقلابی در روانشناسی ایجاد کرد. کارل یونگ نیز با معرفی "ناخودآگاه جمعی" و کهن‌الگوها، لایه‌های عمیق‌تری از روان انسان را کشف کرد.</p>
-                <h2>اخلاقیات</h2>
-                <p>فلسفه اخلاق به دنبال پاسخ به این سوال است که "چه کاری درست است؟". از نظریه وظیفه‌گرایی کانت تا فایده‌گرایی، انسان همواره در پی یافتن اصولی برای زندگی بهتر در کنار دیگران بوده است.</p>
-            `,
-            'physics': `
-                <h1>فیزیک و قوانین جهان</h1>
-                <p>فیزیک زبان ریاضی جهان است. این علم به بررسی از کوچکترین ذرات زیراتمی تا بزرگترین کهکشان‌ها می‌پردازد.</p>
-                <h2>نسبیت انیشتین</h2>
-                <p>آلبرت انیشتین با نظریه نسبیت، درک ما از زمان و فضا را برای همیشه تغییر داد. او نشان داد که گرانش در واقع انحنای فضا-زمان در اثر جرم است.</p>
-                <h2>مکانیک کوانتومی</h2>
-                <p>در دنیای ذرات بسیار کوچک، قوانین عجیب مکانیک کوانتومی حاکم است. پدیده‌هایی مانند "درهم‌تنیدگی کوانتومی" نشان می‌دهند که دو ذره می‌توانند بدون توجه به فاصله، با هم در ارتباط باشند که پایه‌ای برای فناوری‌های آینده مثل کامپیوترهای کوانتومی است.</p>
-            `,
-            'people': `
-                <h1>مشاهیر و فناوری</h1>
-                <p>پیشرفت بشریت مدیون ذهن‌های خلاقی است که جسورانه به دنبال کشف ناشناخته‌ها رفتند.</p>
-                <h2>نیکولا تسلا</h2>
-                <p>تسلا یکی از بزرگترین مخترعان تاریخ است. او پایه‌گذار سیستم جریان متناوب (AC) است که امروزه برق خانه‌های ما را تامین می‌کند. او رویای انتقال بی‌سیم انرژی را در سر داشت.</p>
-                <h2>هوش مصنوعی</h2>
-                <p>امروزه ما در عصر هوش مصنوعی زندگی می‌کنیم. سیستم‌هایی که می‌توانند یاد بگیرند، تحلیل کنند و خلاقیت نشان دهند. این فناوری در حال تغییر تمام جنبه‌های زندگی انسان از پزشکی تا هنر است.</p>
-            `
-        };
-
-        // تابع باز کردن مقاله
-        function openArticle(id) {
-            // پنهان کردن صفحه اصلی
-            document.getElementById('main-view').style.display = 'none';
-            // نمایش صفحه مقاله
-            document.getElementById('article-view').style.display = 'block';
-            // قرار دادن محتوای مقاله داخل صفحه
-            document.getElementById('article-content').innerHTML = articles[id];
-            // اسکرول به بالای صفحه
-            window.scrollTo(0, 0);
-        }
-
-        // تابع بازگشت به خانه
-        function goHome() {
-            document.getElementById('article-view').style.display = 'none';
-            document.getElementById('main-view').style.display = 'block';
-            window.scrollTo(0, 0);
-        }
-    </script>
-
-</body>
-</html>
+<header><div class="wrap"><div class="top"><a class="logo" href="#" onclick="home();return false">🌍 جهان‌نما<small>دانشنامه جامع دانستنی‌ها</small></a><label class="search">🔎 <input id="q" placeholder="جستجو در مقاله‌ها..." aria-label="جستجو"></label></div>
+<nav class="nav" id="nav"><button class="active" data-cat="همه" onclick="filter('همه')">همه مطالب</button><button data-cat="طبیعت" onclick="filter('طبیعت')">طبیعت</button><button data-cat="گیاهان" onclick="filter('گیاهان')">گیاهان</button><button data-cat="نجوم" onclick="filter('نجوم')">نجوم و فضا</button><button data-cat="تاریخ" onclick="filter('تاریخ')">تاریخ</button><button data-cat="علوم" onclick="filter('علوم')">علوم و فناوری</button><button data-cat="انسان" onclick="filter('انسان')">انسان و روانشناسی</button><button data-cat="فرهنگ" onclick="filter('فرهنگ')">هنر و فرهنگ</button></nav></div></header>
+<section class="hero"><div class="wrap"><h1>جهان را بهتر بشناسیم؛<br>دانش، سفری بی‌پایان است.</h1><p>از شگفتی‌های طبیعت و رازهای کیهان تا تاریخ تمدن‌ها، دستاوردهای علمی، ذهن انسان و میراث فرهنگی؛ در جهان‌نما هر روز چیز تازه‌ای برای کشف وجود دارد.</p><div class="tags"><span>📚 دانشنامه فارسی</span><span>🔍 جستجوی موضوعی</span><span>🌱 یادگیری برای همه</span></div></div></section>
+<div class="wrap"><div class="stats"><div class="stat"><b id="count">۲۴+</b><span>مقاله آموزشی</span></div><div class="stat"><b>۷</b><span>حوزه دانشی</span></div><div class="stat"><b>همیشه</b><span>فرصت یادگیری</span></div></div></div>
+<main class="wrap"><section id="homeView"><div class="heading"><h2>دسته‌بندی‌های جهان‌نما</h2><p>حوزه مورد علاقه‌تان را انتخاب کنید.</p></div><div class="cats">
+<button class="cat" onclick="filter('طبیعت')"><span>🦁</span><b>طبیعت و جانوران</b><small>حیات وحش، اقیانوس و زیست‌بوم</small></button>
+<button class="cat" onclick="filter('گیاهان')"><span>🌿</span><b>دنیای گیاهان</b><small>درختان، گل‌ها و فتوسنتز</small></button>
+<button class="cat" onclick="filter('نجوم')"><span>🪐</span><b>نجوم و فضا</b><small>سیارات، ستارگان و کهکشان‌ها</small></button>
+<button class="cat" onclick="filter('تاریخ')"><span>🏛️</span><b>تاریخ و تمدن</b><small>ایران باستان و تاریخ جهان</small></button>
+<button class="cat" onclick="filter('علوم')"><span>🔬</span><b>علوم و فناوری</b><small>فیزیک، زیست‌شناسی و فناوری</small></button>
+<button class="cat" onclick="filter('انسان')"><span>🧠</span><b>انسان و روانشناسی</b><small>مغز، یادگیری و رفتار</small></button>
+<button class="cat" onclick="filter('فرهنگ')"><span>🎨</span><b>هنر و فرهنگ</b><small>ادبیات، موسیقی و معماری</small></button>
+<button class="cat" onclick="filter('همه')"><span>📖</span><b>همه مقاله‌ها</b><small>مشاهده تمام مطالب دانشنامه</small></button></div>
+<div class="ad">جایگاه تبلیغات جهان‌نما<small>کد تبلیغاتی خود را در این قسمت قرار دهید.</small></div>
+<div class="heading"><h2 id="listTitle">مقاله‌های دانشنامه</h2><p id="resultCount"></p></div><div class="grid" id="grid"></div></section>
+<article id="article"><button class="back" onclick="home()">→ بازگشت به فهرست مقاله‌ها</button><div id="detail"></div></article></main>
+<footer><div class="wrap"><h2>🌍 جهان‌نما</h2><p>پنجره‌ای به سوی دانستنی‌ها، فرهنگ و شگفتی‌های دنیای پیرامون ما.</p><div class="credit">طراحی، توسعه و مدیریت محتوا: <b>Omid Motavalli Habibi</b><br><small>© ۲۰۲۶ جهان‌نما</small></div></div></footer>
+<script>
+const A=[
+['lion','طبیعت','🦁','زندگی شیرها؛ فرمانروایان دشت‌های آفریقا','ساختار اجتماعی، قلمرو، شکار و نقش شیر در زیست‌بوم ساوانا.',`<p>شیر یکی از شناخته‌شده‌ترین گربه‌سانان بزرگ جهان است. برخلاف بیشتر گربه‌سانان، شیرها بخش مهمی از زندگی خود را در گروه‌های اجتماعی به نام گله می‌گذرانند. زیستگاه اصلی شیرهای آفریقایی علفزارها و دشت‌های باز جنوب صحرای آفریقاست و جمعیت کوچکی از شیر آسیایی نیز در جنگل گیر هند زندگی می‌کند.</p><h2>زندگی گروهی و قلمرو</h2><p>گله معمولاً از چند ماده خویشاوند، توله‌ها و یک یا چند نر تشکیل می‌شود. ماده‌ها در شکار و مراقبت از توله‌ها همکاری می‌کنند و نرها نیز در دفاع از قلمرو نقش دارند. اندازه قلمرو به فراوانی آب، پوشش گیاهی و تعداد شکارها بستگی دارد.</p><h2>شکار و تغذیه</h2><p>شیرها گوشت‌خوارند و از جانورانی مانند گورخر، کل یالدار و گاومیش تغذیه می‌کنند. شکار گروهی می‌تواند احتمال موفقیت را افزایش دهد، هرچند همه تلاش‌ها به نتیجه نمی‌رسند. فعالیت شیرها بیشتر در ساعات خنک روز و شب انجام می‌شود.</p><h2>توله‌ها و رشد</h2><p>توله‌ها در هفته‌های نخست به مراقبت زیادی نیاز دارند. بازی کردن توله‌ها تمرینی برای هماهنگی، ارتباط اجتماعی و مهارت‌های آینده است.</p><h2>تهدیدها و حفاظت</h2><p>کاهش زیستگاه، تعارض با دامداری، کاهش طعمه‌های طبیعی و شکار غیرقانونی از تهدیدهای مهم شیرها هستند. حفاظت از زیستگاه‌ها و همکاری با جوامع محلی برای آینده این گونه اهمیت دارد.</p>`],
+['dolphin','طبیعت','🐬','دلفین‌ها؛ پستانداران باهوش دریا','ارتباط صوتی، زندگی گروهی و سازگاری دلفین‌ها با محیط دریایی.',`<p>دلفین‌ها پستاندارانی دریازی از راسته آب‌بازسانان هستند. آن‌ها با شش نفس می‌کشند، خون‌گرم‌اند و نوزادان خود را با شیر تغذیه می‌کنند. بدن دوکی‌شکل آن‌ها حرکت در آب را آسان می‌کند.</p><h2>ارتباط و صدا</h2><p>دلفین‌ها از سوت‌ها، صداهای ضربه‌ای و کلیک‌ها برای ارتباط و یافتن مسیر استفاده می‌کنند. پژوهشگران برای فهم دقیق‌تر معنای این صداها همچنان در حال مطالعه‌اند.</p><h2>پژواک‌یابی</h2><p>دلفین صداهایی تولید می‌کند و بازتاب آن‌ها را دریافت می‌کند. از زمان رسیدن و ویژگی بازتاب می‌توان درباره فاصله، اندازه و حرکت اشیا اطلاعات به دست آورد.</p><h2>زندگی اجتماعی</h2><p>بسیاری از دلفین‌ها در گروه‌هایی با ترکیب متغیر زندگی می‌کنند. همکاری در یافتن غذا و مراقبت از نوزادان از ویژگی‌های مهم زندگی اجتماعی آن‌هاست.</p><h2>حفاظت</h2><p>آلودگی صوتی زیر آب، گرفتار شدن در تورهای ماهیگیری و تخریب زیستگاه‌ها از چالش‌های مهم حفاظت هستند.</p>`],
+['octopus','طبیعت','🐙','اختاپوس؛ هوش شگفت‌انگیز بی‌مهرگان','توانایی حل مسئله، تغییر رنگ و شیوه زندگی یکی از عجیب‌ترین جانوران دریا.',`<p>اختاپوس از نرم‌تنان سرپای دریایی است و به داشتن هشت بازو، چشم‌های پیشرفته و توانایی تغییر رنگ شهرت دارد. بخش بزرگی از نورون‌های دستگاه عصبی آن در بازوها قرار گرفته‌اند.</p><h2>تغییر رنگ و بافت</h2><p>سلول‌های رنگ‌دانه‌ای و ساختارهای ویژه پوست به اختاپوس کمک می‌کنند ظاهر خود را با محیط هماهنگ کند. این توانایی برای استتار و ارتباط کاربرد دارد.</p><h2>حل مسئله و یادگیری</h2><p>برخی اختاپوس‌ها در آزمایش‌ها توانسته‌اند در ظرف‌ها را باز کنند و اشیا را دست‌کاری کنند. این رفتارها نشان‌دهنده انعطاف‌پذیری شناختی در میان بی‌مهرگان است.</p><h2>زندگی و چرخه عمر</h2><p>بیشتر اختاپوس‌ها شکارچی‌اند و از سخت‌پوستان، نرم‌تنان و ماهی‌های کوچک تغذیه می‌کنند. طول عمر گونه‌ها متفاوت است.</p>`],
+['ocean','طبیعت','🌊','اقیانوس‌ها؛ قلب آبی سیاره زمین','نقش اقیانوس‌ها در آب‌وهوا، تنوع زیستی و چرخه آب.',`<p>اقیانوس‌ها بیش از دو سوم سطح زمین را پوشانده‌اند. آن‌ها در تنظیم دمای سیاره، جابه‌جایی گرما، چرخه کربن و پشتیبانی از تنوع زیستی نقش اساسی دارند.</p><h2>لایه‌های اقیانوس</h2><p>نور خورشید در لایه‌های سطحی نفوذ می‌کند و امکان فتوسنتز فیتوپلانکتون‌ها را فراهم می‌سازد. در اعماق، نور بسیار کم است و جانوران سازگاری‌های ویژه‌ای دارند.</p><h2>جریان‌های دریایی</h2><p>بادها، تفاوت دما و شوری و چرخش زمین در شکل‌گیری جریان‌های اقیانوسی مؤثرند. این جریان‌ها گرما را جابه‌جا می‌کنند و بر آب‌وهوای مناطق ساحلی اثر می‌گذارند.</p><h2>تهدیدهای محیطی</h2><p>گرم‌شدن آب، اسیدی‌شدن اقیانوس، آلودگی پلاستیکی و صید بی‌رویه سلامت دریاها را تهدید می‌کنند.</p>`],
+['forest','طبیعت','🌳','جنگل‌ها و نقش آن‌ها در پایداری زمین','از جنگل‌های بارانی تا جنگل‌های معتدل و خدمات اکوسیستمی آن‌ها.',`<p>جنگل‌ها زیستگاه بخش بزرگی از گونه‌های خشکی‌زی هستند و در ذخیره کربن، حفاظت خاک، تنظیم جریان آب و تعدیل دما نقش دارند. جنگل شبکه‌ای پیچیده از گیاهان، جانوران، قارچ‌ها و میکروارگانیسم‌هاست.</p><h2>انواع جنگل</h2><p>جنگل‌های بارانی گرمسیری تنوع زیستی بالایی دارند. جنگل‌های معتدل فصل‌های مشخص‌تری را تجربه می‌کنند و تایگا در مناطق سردسیر نیم‌کره شمالی گسترده است.</p><h2>چرخه مواد غذایی</h2><p>بقایای گیاهی تجزیه می‌شوند و مواد معدنی را به خاک بازمی‌گردانند. قارچ‌های همزیست نیز در جذب آب و مواد غذایی به درختان کمک می‌کنند.</p><h2>حفاظت</h2><p>قطع بی‌رویه، آتش‌سوزی شدید، تغییر کاربری زمین و تغییرات اقلیمی از عوامل تخریب جنگل‌ها هستند.</p>`],
+['photosynthesis','گیاهان','☀️','فتوسنتز؛ کارخانه سبز طبیعت','گیاهان چگونه نور خورشید را به انرژی شیمیایی تبدیل می‌کنند؟',`<p>فتوسنتز فرایندی زیستی است که طی آن گیاهان سبز، جلبک‌ها و برخی باکتری‌ها انرژی نور را به انرژی شیمیایی تبدیل می‌کنند. در گیاهان این فرایند عمدتاً در کلروپلاست انجام می‌شود.</p><h2>مواد اولیه و محصولات</h2><p>گیاه با استفاده از آب، دی‌اکسید کربن و انرژی نور، مولکول‌های قندی می‌سازد و اکسیژن آزاد می‌کند. قند تولیدشده برای رشد و ذخیره انرژی به کار می‌رود.</p><h2>نقش کلروفیل</h2><p>کلروفیل رنگ‌دانه‌ای سبز است که بخشی از نور مرئی را جذب می‌کند. رنگ سبز برگ‌ها به دلیل بازتاب بیشتر نور سبز است.</p><h2>اهمیت جهانی</h2><p>فتوسنتز پایه بسیاری از زنجیره‌های غذایی است و در چرخه جهانی کربن و اکسیژن نقش دارد.</p>`],
+['trees','گیاهان','🌲','درختان کهنسال؛ حافظان تاریخ طبیعت','چگونه برخی درختان هزاران سال عمر می‌کنند؟',`<p>برخی درختان در شرایط مناسب هزاران سال زنده می‌مانند. رشد آهسته، سازگاری با اقلیم و توانایی ادامه فعالیت بخش‌هایی از تنه در طول زمان در ماندگاری آن‌ها مؤثر است.</p><h2>حلقه‌های رشد</h2><p>در بسیاری از درختان مناطق دارای فصل‌های مشخص، هر سال حلقه‌ای تازه در تنه تشکیل می‌شود. بررسی پهنای حلقه‌ها به دانشمندان کمک می‌کند درباره شرایط اقلیمی گذشته اطلاعات به دست آورند.</p><h2>اهمیت زیست‌محیطی</h2><p>درختان کهنسال کربن ذخیره می‌کنند و زیستگاه گونه‌های فراوانی هستند. حفظ درختان قدیمی و محیط پیرامون آن‌ها برای تنوع زیستی ارزشمند است.</p>`],
+['medicinal','گیاهان','🌼','گیاهان دارویی؛ دانش سنتی و پژوهش علمی','چگونه ترکیبات گیاهی بررسی می‌شوند و چرا مصرف خودسرانه خطر دارد؟',`<p>انسان‌ها در فرهنگ‌های مختلف از گیاهان برای تهیه خوراک، عطر و فرآورده‌های درمانی استفاده کرده‌اند. بسیاری از داروهای امروزی از ترکیبات طبیعی الهام گرفته‌اند؛ اما طبیعی بودن یک ماده به معنای بی‌خطر بودن آن نیست.</p><h2>ترکیبات فعال</h2><p>گیاهان می‌توانند آلکالوئیدها، فلاونوئیدها و ترکیبات دیگری تولید کنند. مقدار این مواد به گونه گیاه، شرایط رشد و روش آماده‌سازی وابسته است.</p><h2>از سنت تا آزمایشگاه</h2><p>برای ارزیابی اثر درمانی باید ایمنی، مقدار مصرف، تداخل دارویی و شواهد مطالعات انسانی بررسی شود. تجربه سنتی به‌تنهایی اثبات‌کننده اثربخشی نیست.</p><h2>احتیاط</h2><p>برخی گیاهان ممکن است حساسیت یا مسمومیت ایجاد کنند یا با داروها تداخل داشته باشند. برای مصرف درمانی با پزشک یا داروساز مشورت کنید.</p>`],
+['solar','نجوم','🪐','منظومه شمسی؛ همسایگی کیهانی ما','خورشید، سیاره‌ها، قمرها و اجرام کوچک منظومه شمسی.',`<p>منظومه شمسی مجموعه‌ای از اجرام آسمانی است که تحت گرانش خورشید در کنار هم قرار گرفته‌اند. خورشید بیش از ۹۹ درصد جرم این منظومه را در خود جای داده است.</p><h2>سیاره‌های سنگی و غول‌پیکر</h2><p>عطارد، زهره، زمین و مریخ سطحی سنگی دارند. مشتری و زحل غول‌های گازی‌اند و اورانوس و نپتون در گروه غول‌های یخی قرار می‌گیرند.</p><h2>قمرها و اجرام کوچک</h2><p>سیارک‌ها، دنباله‌دارها و اجرام فرانپتونی بخش مهمی از منظومه را تشکیل می‌دهند. قمرهای برخی سیاره‌ها نیز هدف پژوهش‌های علمی‌اند.</p><h2>کاوش فضایی</h2><p>فضاپیماهای رباتیک اطلاعات ارزشمندی درباره سیاره‌ها و قمرها فراهم کرده‌اند و به شناخت تاریخ منظومه کمک می‌کنند.</p>`],
+['blackholes','نجوم','🌌','سیاه‌چاله‌ها؛ مرزهای شگفت‌انگیز فضا و زمان','افق رویداد، شکل‌گیری و روش‌های مشاهده غیرمستقیم سیاه‌چاله‌ها.',`<p>سیاه‌چاله ناحیه‌ای از فضا-زمان است که گرانش آن چنان نیرومند است که پس از عبور از مرزی به نام افق رویداد، راه بازگشتی به بیرون وجود ندارد.</p><h2>چگونه شکل می‌گیرند؟</h2><p>برخی سیاه‌چاله‌ها از فروپاشی هسته ستارگان پرجرم پدید می‌آیند. سیاه‌چاله‌های کلان‌جرم نیز در مرکز بسیاری از کهکشان‌ها وجود دارند.</p><h2>چگونه آن‌ها را بررسی می‌کنیم؟</h2><p>دانشمندان حرکت ستارگان نزدیک، تابش گاز داغ پیرامون و امواج گرانشی ناشی از ادغام اجرام فشرده را بررسی می‌کنند.</p><h2>یک تصور نادرست</h2><p>سیاه‌چاله‌ها جاروبرقی‌های کیهانی نیستند که همه چیز را از فاصله بسیار دور ببلعند. اثر گرانشی آن‌ها به جرم و فاصله بستگی دارد.</p>`],
+['moon','نجوم','🌙','ماه؛ نزدیک‌ترین همسایه طبیعی زمین','فازهای ماه، جزر و مد و نقش آن در کاوش فضایی.',`<p>ماه تنها قمر طبیعی زمین است و با بازتاب نور خورشید می‌درخشد. سطح آن از دهانه‌های برخوردی، دشت‌های بازالتی تیره و ارتفاعات روشن تشکیل شده است.</p><h2>فازهای ماه</h2><p>ماه در گردش خود به دور زمین، از دید ما شکل‌های گوناگونی مانند هلال، تربیع و بدر پیدا می‌کند. این تغییر شکل ناشی از تغییر زاویه بخش روشن ماه نسبت به ناظر زمینی است.</p><h2>جزر و مد</h2><p>گرانش ماه و تا اندازه‌ای خورشید موجب جزر و مد اقیانوس‌ها می‌شود. شکل ساحل و عمق آب نیز بر شدت آن اثر دارند.</p><h2>کاوش ماه</h2><p>ماموریت‌های فضایی نمونه‌های سنگی و داده‌های علمی ارزشمندی فراهم کرده‌اند. قطب‌های ماه به دلیل احتمال وجود یخ آب مورد توجه پژوهشگران‌اند.</p>`],
+['telescopes','نجوم','🔭','تلسکوپ‌ها چگونه جهان را آشکار می‌کنند؟','از نور مرئی تا امواج رادیویی؛ ابزارهای رصد آسمان.',`<p>تلسکوپ‌ها با گردآوری و تحلیل تابش الکترومغناطیسی، مشاهده اجرام دوردست را ممکن می‌کنند. هر تلسکوپ برای طول موج یا هدف علمی خاصی طراحی می‌شود.</p><h2>تلسکوپ‌های نوری</h2><p>تلسکوپ‌های نوری با عدسی یا آینه نور مرئی را جمع‌آوری می‌کنند. قطر دهانه بزرگ‌تر معمولاً توان گردآوری نور را افزایش می‌دهد.</p><h2>طول موج‌های دیگر</h2><p>تلسکوپ‌های رادیویی، فروسرخ، پرتو ایکس و گاما پدیده‌هایی را آشکار می‌کنند که در نور مرئی دیده نمی‌شوند.</p><h2>تصویرهای نجومی</h2><p>رنگ بسیاری از تصاویر نجومی برای نمایش طول موج‌های نامرئی یا برجسته کردن ساختارها انتخاب می‌شود و همیشه رنگی نیست که چشم انسان می‌دید.</p>`],
+['achaemenid','تاریخ','🏛️','هخامنشیان؛ امپراتوری بزرگ ایران باستان','از کوروش و داریوش تا سازمان اداری و معماری تخت جمشید.',`<p>شاهنشاهی هخامنشی در سده ششم پیش از میلاد شکل گرفت و در دوره اوج خود بخش بزرگی از آسیای غربی، مصر و نواحی گسترده‌ای از آسیای مرکزی را دربر گرفت.</p><h2>کوروش و گسترش شاهنشاهی</h2><p>کوروش دوم با پیروزی بر مادها و سپس گسترش قلمرو به سوی لیدی و بابل، پایه‌های شاهنشاهی را بنا کرد. منابع باستانی و یافته‌های باستان‌شناختی تصویر پیچیده‌ای از شیوه حکومت او ارائه می‌کنند.</p><h2>داریوش و سازمان اداری</h2><p>داریوش یکم ساختار اداری و مالیاتی را سامان داد و راه‌های ارتباطی را توسعه بخشید. تقسیم قلمرو به ساتراپی‌ها اداره سرزمین پهناور را آسان‌تر می‌کرد.</p><h2>تخت جمشید</h2><p>مجموعه تخت جمشید در نزدیکی شیراز مرکز تشریفاتی مهمی بود. نقش‌برجسته‌های آن هیئت‌هایی از سرزمین‌های گوناگون را نشان می‌دهند.</p><h2>پایان شاهنشاهی</h2><p>با لشکرکشی اسکندر مقدونی در سده چهارم پیش از میلاد، حکومت هخامنشی پایان یافت؛ اما میراث اداری و هنری آن بر دوره‌های بعد اثر گذاشت.</p>`],
+['sassanid','تاریخ','🛡️','ساسانیان؛ آخرین شاهنشاهی ایران پیش از اسلام','ساختار حکومت، هنر، معماری و مناسبات منطقه‌ای ساسانیان.',`<p>شاهنشاهی ساسانی از سال ۲۲۴ میلادی تا میانه سده هفتم میلادی بر بخش بزرگی از فلات ایران و سرزمین‌های پیرامون حکومت کرد. این دوره از نظر سازمان سیاسی، هنر و معماری اهمیت فراوانی دارد.</p><h2>تشکیل حکومت</h2><p>اردشیر بابکان با شکست آخرین شاه اشکانی، حکومت تازه‌ای بنیان گذاشت. شاهان ساسانی تلاش کردند قدرت مرکزی را تقویت کنند.</p><h2>معماری</h2><p>طاق کسری یا ایوان مدائن از شناخته‌شده‌ترین یادگارهای معماری ساسانی است. گنبدها و سازه‌های آجری این دوره بر معماری دوره‌های بعد اثر گذاشتند.</p><h2>دانش و فرهنگ</h2><p>مراکز علمی و ترجمه‌ای در انتقال دانش میان زبان‌ها و فرهنگ‌ها نقش داشتند. هنر ساسانی نیز از طریق نقش‌برجسته‌ها و ظروف فلزی شناخته می‌شود.</p><h2>پایان دوره</h2><p>جنگ‌های طولانی و بحران‌های سیاسی در تضعیف حکومت نقش داشتند و فتوحات عربی به پایان شاهنشاهی ساسانی انجامید.</p>`],
+['silkroad','تاریخ','🐫','جاده ابریشم؛ شبکه پیونددهنده جهان','تجارت، انتقال دانش و برخورد فرهنگ‌ها در مسیرهای باستانی.',`<p>جاده ابریشم نامی امروزی برای مجموعه‌ای از مسیرهای زمینی و دریایی بود که شرق آسیا را به آسیای مرکزی، خاورمیانه و اروپا پیوند می‌داد. این شبکه در دوره‌های مختلف تغییر می‌کرد و یک جاده ثابت نبود.</p><h2>کالاها و بازرگانان</h2><p>ابریشم، ادویه، فلزات، سنگ‌های قیمتی و کاغذ در این مسیرها جابه‌جا می‌شدند. شهرهای واسطه از رونق این شبکه بهره می‌بردند.</p><h2>فراتر از تجارت</h2><p>فناوری‌هایی مانند کاغذسازی، ایده‌های فلسفی، هنرها و ادیان نیز منتقل شدند. این تبادل فرهنگی در شکل‌گیری جوامع چندفرهنگی نقش داشت.</p><h2>نقش ایران</h2><p>فلات ایران به دلیل موقعیت جغرافیایی خود در بسیاری از مسیرهای ارتباطی شرق و غرب جای داشت.</p>`],
+['industrial','تاریخ','🏭','انقلاب صنعتی؛ دگرگونی اقتصاد و زندگی بشر','ماشین بخار، کارخانه‌ها و شکل‌گیری جهان صنعتی مدرن.',`<p>انقلاب صنعتی نخست در بریتانیا و از نیمه دوم سده هجدهم آغاز شد و به‌تدریج گسترش یافت. این دگرگونی تولید دستی را به سمت تولید ماشینی و کارخانه‌ای سوق داد.</p><h2>اختراع‌ها و انرژی</h2><p>بهبود ماشین بخار، توسعه صنایع نساجی و استفاده از زغال‌سنگ از عوامل مهم آغاز این تحول بودند. راه‌آهن و کشتی‌های بخار حمل‌ونقل را دگرگون کردند.</p><h2>شهرنشینی</h2><p>کارخانه‌ها فرصت‌های شغلی تازه‌ای ایجاد کردند و مهاجرت به شهرها افزایش یافت. در کنار رشد تولید، شرایط دشوار کار و آلودگی نیز به مسائل اجتماعی تبدیل شدند.</p><h2>میراث</h2><p>صنعتی‌شدن پایه بسیاری از فناوری‌ها و ساختارهای اقتصادی امروز را شکل داد.</p>`],
+['relativity','علوم','⏱️','نظریه نسبیت اینشتین به زبان ساده','چرا زمان و فضا مطلق نیستند و گرانش چگونه توضیح داده می‌شود؟',`<p>نظریه نسبیت آلبرت اینشتین از دو بخش اصلی تشکیل شده است: نسبیت خاص و نسبیت عام. این نظریه‌ها درک علمی ما از فضا، زمان، حرکت و گرانش را دگرگون کردند.</p><h2>نسبیت خاص</h2><p>نسبیت خاص در سال ۱۹۰۵ ارائه شد و بر ثابت بودن سرعت نور در خلأ برای ناظران لخت تکیه دارد. پیامدهای آن شامل اتساع زمان، انقباض طول و هم‌ارزی جرم و انرژی است که با رابطه E=mc² بیان می‌شود.</p><h2>نسبیت عام</h2><p>نسبیت عام گرانش را نتیجه هندسه خمیده فضا-زمان در حضور جرم و انرژی توصیف می‌کند. مسیر سیاره‌ها و خم‌شدن نور در میدان گرانشی از پیامدهای این نظریه‌اند.</p><h2>کاربرد روزمره</h2><p>سامانه موقعیت‌یاب جهانی برای دقت بالا باید اثرهای نسبیتی بر ساعت‌های ماهواره‌ای را در نظر بگیرد.</p>`],
+['quantum','علوم','⚛️','مکانیک کوانتومی؛ قوانین جهان بسیار کوچک','ذره و موج، احتمال و اندازه‌گیری در فیزیک کوانتومی.',`<p>مکانیک کوانتومی چارچوبی بنیادی برای توصیف رفتار ماده و نور در مقیاس اتمی و زیراتمی است. این نظریه با شهود روزمره تفاوت دارد، اما پیش‌بینی‌های آن بارها در آزمایش‌ها تأیید شده‌اند.</p><h2>دوگانگی موج و ذره</h2><p>نور و ذرات مادی در برخی آزمایش‌ها ویژگی‌های موجی و در برخی شرایط ویژگی‌های ذره‌ای نشان می‌دهند.</p><h2>احتمال و اندازه‌گیری</h2><p>نظریه کوانتومی نتیجه اندازه‌گیری را معمولاً به صورت احتمالاتی پیش‌بینی می‌کند.</p><h2>کاربردها</h2><p>ترانزیستورها، لیزرها و بسیاری از ابزارهای الکترونیکی بر اصول کوانتومی متکی‌اند. رایانش کوانتومی نیز حوزه‌ای در حال توسعه است.</p>`],
+['dna','علوم','🧬','DNA؛ کتابخانه اطلاعات ژنتیکی موجودات زنده','ساختار مولکول DNA و نقش آن در وراثت و فعالیت سلول.',`<p>DNA یا اسید دئوکسی‌ریبونوکلئیک مولکولی است که بخش بزرگی از اطلاعات وراثتی موجودات زنده را ذخیره می‌کند. این مولکول معمولاً از دو رشته مکمل با ساختار مارپیچ دوگانه تشکیل شده است.</p><h2>حروف ژنتیکی</h2><p>اطلاعات DNA با ترتیب چهار باز آدنین، تیمین، گوانین و سیتوزین رمزگذاری می‌شود. جفت‌شدن اختصاصی بازها به همانندسازی اطلاعات کمک می‌کند.</p><h2>ژن و پروتئین</h2><p>ژن بخشی از DNA است که محصولی کارکردی مانند RNA یا پروتئین را رمزگذاری می‌کند. پروتئین‌ها در ساختار سلول و واکنش‌های شیمیایی نقش دارند.</p><h2>تنوع ژنتیکی</h2><p>تغییرات DNA یا جهش‌ها می‌توانند تنوع ایجاد کنند. محیط نیز در چگونگی بروز بسیاری از ویژگی‌ها اثر می‌گذارد.</p>`],
+['ai','علوم','🤖','هوش مصنوعی؛ از یادگیری ماشین تا مدل‌های زبانی','مفاهیم پایه هوش مصنوعی، کاربردها و محدودیت‌های آن.',`<p>هوش مصنوعی شاخه‌ای از علوم رایانه است که سامانه‌هایی برای انجام وظایفی مانند تشخیص الگو، پیش‌بینی و پردازش زبان طراحی می‌کند. بسیاری از این سامانه‌ها ابزارهای آماری و محاسباتی‌اند.</p><h2>یادگیری ماشین</h2><p>در یادگیری ماشین، الگوریتم با استفاده از داده‌ها الگوهایی را می‌آموزد و برای نمونه‌های جدید پیش‌بینی انجام می‌دهد. کیفیت داده و ارزیابی مدل در عملکرد آن مهم است.</p><h2>مدل‌های زبانی</h2><p>مدل‌های زبانی بزرگ با آموزش روی مجموعه‌های گسترده متن، الگوهای زبان را می‌آموزند و می‌توانند متن تولید کنند یا به پرسش‌ها پاسخ دهند؛ اما ممکن است پاسخ نادرست نیز بسازند.</p><h2>استفاده مسئولانه</h2><p>حفظ حریم خصوصی، شفافیت، بررسی سوگیری و نظارت انسانی از موضوعات مهم استفاده مسئولانه‌اند.</p>`],
+['electricity','علوم','💡','برق چیست و چگونه به خانه‌ها می‌رسد؟','از بار الکتریکی تا نیروگاه، شبکه انتقال و مصرف خانگی.',`<p>برق به پدیده‌های مرتبط با بارهای الکتریکی و حرکت آن‌ها گفته می‌شود. جریان الکتریکی در مدارهای فلزی معمولاً با حرکت الکترون‌ها همراه است.</p><h2>ولتاژ و جریان</h2><p>ولتاژ اختلاف پتانسیل الکتریکی میان دو نقطه است و جریان، نرخ عبور بار الکتریکی را نشان می‌دهد. مقاومت میزان مخالفت با عبور جریان را توصیف می‌کند.</p><h2>تولید و انتقال</h2><p>نیروگاه‌ها انرژی آب، باد، خورشید، سوخت یا منابع دیگر را به برق تبدیل می‌کنند. ترانسفورماتورها برای انتقال کارآمد برق و توزیع آن به کار می‌روند.</p><h2>ایمنی</h2><p>برق شهری می‌تواند خطرناک باشد. تعمیر تجهیزات برقی باید توسط افراد آموزش‌دیده انجام شود.</p>`],
+['memory','انسان','🧠','حافظه انسان چگونه کار می‌کند؟','رمزگذاری، ذخیره‌سازی و بازیابی اطلاعات در مغز.',`<p>حافظه مجموعه فرایندهایی است که به مغز امکان می‌دهد اطلاعات را دریافت کند، نگه دارد و بازیابی کند. حافظه یک مخزن واحد نیست و شبکه‌های گوناگون مغزی در آن مشارکت دارند.</p><h2>رمزگذاری و ذخیره‌سازی</h2><p>توجه، معنا دادن به اطلاعات و پیوند دادن آن‌ها با دانسته‌های قبلی به یادگیری کمک می‌کند. اطلاعات تازه از راه تغییر در ارتباط میان سلول‌های عصبی تثبیت می‌شوند.</p><h2>انواع حافظه</h2><p>حافظه کاری اطلاعات را برای مدت کوتاه نگه می‌دارد. حافظه بلندمدت شامل دانش، رویدادهای شخصی و مهارت‌هاست.</p><h2>راهکارهای یادگیری</h2><p>مرور فاصله‌دار، بازیابی فعال، خواب کافی و تقسیم مطالب به بخش‌های معنادار می‌توانند یادگیری را تقویت کنند.</p>`],
+['sleep','انسان','🌙','خواب چه نقشی در سلامت مغز دارد؟','چرخه خواب، حافظه و اهمیت نظم در برنامه استراحت.',`<p>خواب فرایندی فعال و ضروری برای عملکرد بدن و مغز است. در طول خواب، فعالیت مغز تغییر می‌کند و بدن بسیاری از فرایندهای زیستی را تنظیم می‌کند.</p><h2>مراحل خواب</h2><p>خواب شامل مراحل غیر REM و REM است که در طول شب چندین بار در چرخه‌هایی تکرار می‌شوند.</p><h2>خواب و یادگیری</h2><p>خواب در تثبیت برخی خاطرات و تنظیم هیجان نقش دارد. کمبود خواب می‌تواند توجه و توانایی حل مسئله را مختل کند.</p><h2>عادت‌های مفید</h2><p>برنامه خواب منظم، محیط آرام و کاهش استفاده از صفحه‌نمایش پیش از خواب می‌توانند به کیفیت خواب کمک کنند. نیاز خواب با سن و شرایط فرد متفاوت است.</p>`],
+['emotions','انسان','💭','شناخت هیجان‌ها و هوش هیجانی','هیجان‌ها چه هستند و چگونه بر تصمیم‌ها و ارتباط‌ها اثر می‌گذارند؟',`<p>هیجان‌ها پاسخ‌هایی پیچیده‌اند که تجربه ذهنی، واکنش‌های بدنی و رفتار را دربر می‌گیرند. شادی، ترس، خشم، اندوه و شگفتی از هیجان‌های شناخته‌شده‌اند.</p><h2>کارکرد هیجان‌ها</h2><p>هیجان‌ها به توجه جهت می‌دهند، آمادگی برای واکنش ایجاد می‌کنند و در ارتباط اجتماعی نقش دارند. هیچ هیجانی به‌خودی‌خود نشانه ضعف شخصیت نیست.</p><h2>هوش هیجانی</h2><p>هوش هیجانی به توانایی شناخت هیجان‌ها، درک علت آن‌ها و مدیریت پاسخ‌ها اشاره دارد. گوش دادن فعال و نام‌گذاری احساس می‌تواند به ارتباط بهتر کمک کند.</p><h2>تنظیم هیجان</h2><p>تنظیم هیجان به معنای حذف احساسات نیست؛ بلکه شناخت آن‌ها و انتخاب شیوه پاسخ مناسب است.</p>`],
+['learning','انسان','📘','علم یادگیری؛ چگونه بهتر مطالعه کنیم؟','روش‌های مبتنی بر پژوهش برای یادگیری عمیق و ماندگار.',`<p>یادگیری زمانی پایدارتر می‌شود که فرد به‌جای خواندن منفعلانه، اطلاعات را بازیابی کند، توضیح دهد و در موقعیت‌های تازه به کار ببرد.</p><h2>بازیابی فعال</h2><p>پس از مطالعه، کتاب را ببندید و نکته‌ها را از حافظه بازگو کنید یا به پرسش‌ها پاسخ دهید. این کار بخش‌هایی را که به تمرین نیاز دارند مشخص می‌کند.</p><h2>مرور فاصله‌دار</h2><p>به‌جای فشرده‌خوانی در یک نوبت، مطالب را در چند جلسه با فاصله زمانی مرور کنید.</p><h2>توضیح دادن</h2><p>اگر بتوانید یک مفهوم را با زبان ساده توضیح دهید، احتمالاً درک بهتری از آن پیدا کرده‌اید. مثال‌سازی نیز یادگیری را عمیق‌تر می‌کند.</p>`],
+['shahnameh','فرهنگ','📜','شاهنامه فردوسی؛ میراث ماندگار زبان فارسی','ساختار حماسی، داستان‌های پهلوانی و جایگاه شاهنامه در فرهنگ ایران.',`<p>شاهنامه اثر حماسی ابوالقاسم فردوسی است که در حدود سده چهارم و پنجم هجری سروده شد. این اثر روایت‌های اسطوره‌ای، پهلوانی و تاریخی ایران را در قالب شعر بازگو می‌کند.</p><h2>بخش‌های اصلی</h2><p>شاهنامه معمولاً به سه دوره اساطیری، پهلوانی و تاریخی تقسیم می‌شود. داستان‌هایی مانند پادشاهی جمشید، نبردهای رستم و سرگذشت پادشاهان ایران در آن جای دارند.</p><h2>رستم و جهان پهلوانی</h2><p>رستم برجسته‌ترین پهلوان شاهنامه است. داستان رستم و سهراب موضوعاتی چون سرنوشت، خرد و خطای انسانی را بررسی می‌کند.</p><h2>اهمیت فرهنگی</h2><p>فردوسی با بهره‌گیری از واژگان فارسی و روایت‌های کهن، اثری پدید آورد که در حفظ و انتقال سنت‌های ادبی و فرهنگی نقش مهمی داشته است.</p>`],
+['architecture','فرهنگ','🕌','معماری ایرانی؛ هماهنگی هنر، اقلیم و فضا','باغ ایرانی، حیاط مرکزی، بادگیر و هندسه در معماری سنتی.',`<p>معماری ایرانی در طول قرن‌ها با اقلیم‌های متنوع، مصالح بومی و نیازهای اجتماعی سازگار شده است. توجه به نور، سایه، آب، هندسه و تناسبات فضایی در بسیاری از بناها دیده می‌شود.</p><h2>حیاط مرکزی</h2><p>حیاط مرکزی در خانه‌های سنتی فضایی برای نورگیری، تهویه و زندگی خانوادگی فراهم می‌کرد. اتاق‌ها با توجه به فصل و جهت تابش خورشید استفاده می‌شدند.</p><h2>بادگیر</h2><p>بادگیرها با هدایت جریان هوا به خنک‌سازی فضا کمک می‌کردند. شکل و عملکرد آن‌ها با شرایط باد و رطوبت هر منطقه ارتباط داشت.</p><h2>باغ ایرانی</h2><p>باغ ایرانی بر نظم هندسی، محورهای مشخص، تقسیم‌بندی فضا و حضور آب تکیه دارد و در چندین باغ تاریخی ایران دیده می‌شود.</p>`],
+['music','فرهنگ','🎼','موسیقی کلاسیک؛ از باروک تا دوره رمانتیک','آشنایی با دوره‌های مهم موسیقی هنری غرب و آهنگسازان برجسته.',`<p>موسیقی کلاسیک به‌طور گسترده به موسیقی هنری غرب گفته می‌شود و در طول زمان سبک‌ها و فرم‌های متنوعی پدید آورده است.</p><h2>دوره باروک</h2><p>موسیقی باروک با بافت چندصدایی و فرم‌هایی مانند فوگ شناخته می‌شود. یوهان سباستیان باخ از آهنگسازان برجسته این دوره است.</p><h2>دوره کلاسیک</h2><p>وضوح ساختار، تعادل و فرم‌هایی مانند سمفونی و سونات اهمیت یافتند. هایدن، موتسارت و بتهوون از چهره‌های مهم این دوره‌اند.</p><h2>دوره رمانتیک</h2><p>آهنگسازان رمانتیک دامنه بیان عاطفی و رنگ‌آمیزی ارکستر را گسترش دادند. شوپن، برامس و چایکوفسکی از چهره‌های شناخته‌شده‌اند.</p>`],
+['renaissance','فرهنگ','🖼️','رنسانس؛ شکوفایی هنر و دانش در اروپا','تحولات نقاشی، معماری، علم و اندیشه در اروپا.',`<p>رنسانس جنبشی فرهنگی و فکری بود که از شهرهای ایتالیا آغاز شد و در دوره‌ای چندصدساله در اروپا گسترش یافت. توجه دوباره به میراث یونان و روم باستان و انسان‌گرایی در رشد آن مؤثر بودند.</p><h2>تحول در هنر</h2><p>هنرمندان از پرسپکتیو خطی، مطالعه آناتومی و مشاهده طبیعت بهره گرفتند. لئوناردو داوینچی، میکل‌آنژ و رافائل از چهره‌های برجسته‌اند.</p><h2>علم و مشاهده</h2><p>روش‌های مشاهده و اندازه‌گیری اهمیت بیشتری یافتند و تصویری تازه از زمین، آسمان و بدن انسان پدید آمد.</p><h2>میراث رنسانس</h2><p>رنسانس مسیر هنر و اندیشه اروپا را تغییر داد و در شکل‌گیری دوران جدید اثر گذاشت.</p>`]
+];
+let current='همه';
+const grid=document.getElementById('grid');
+function render(list){grid.innerHTML='';document.getElementById('resultCount').textContent=list.length+' مقاله';if(!list.length){grid.innerHTML='<div class="empty">مقاله‌ای پیدا نشد؛ عبارت دیگری را جستجو کنید.</div>';return;}list.forEach(a=>{let el=document.createElement('a');el.className='card';el.href='#'+a[0];el.innerHTML=`<div class="cover">${a[2]}</div><div class="body"><span class="pill">${a[1]}</span><h3>${a[3]}</h3><p>${a[4]}</p><span class="read">مطالعه مقاله ←</span></div>`;el.onclick=e=>{e.preventDefault();openArticle(a[0]);};grid.appendChild(el);});}
+function filter(cat){current=cat;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));const q=document.getElementById('q').value.trim().toLowerCase();const list=A.filter(a=>(cat==='همه'||a[1]===cat)&&(!q||a.slice(1,5).join(' ').toLowerCase().includes(q)));document.getElementById('listTitle').textContent=cat==='همه'?'مقاله‌های دانشنامه':'مقاله‌های '+cat;document.getElementById('homeView').style.display='block';document.getElementById('article').style.display='none';render(list);}
+function openArticle(id){const a=A.find(x=>x[0]===id);if(!a)return;document.getElementById('homeView').style.display='none';document.getElementById('article').style.display='block';const related=A.filter(x=>x[1]===a[1]&&x[0]!==a[0]).slice(0,4);document.getElementById('detail').innerHTML=`<span class="pill">${a[1]}</span><h1 class="article-title">${a[2]} ${a[3]}</h1><p class="meta">دانشنامه جهان‌نما | زمان مطالعه تقریبی: ۳ تا ۵ دقیقه</p><div class="content">${a[5]}</div><div class="note">این مقاله برای آشنایی عمومی تهیه شده است. برای پژوهش تخصصی، منابع دانشگاهی و مراجع معتبر هر حوزه را نیز بررسی کنید.</div><h2>مطالب مرتبط</h2><div class="related">${related.map(x=>`<button onclick="openArticle('${x[0]}')">${x[3]}</button>`).join('')}</div>`;document.title=a[3]+' | جهان‌نما';history.replaceState(null,'','#'+id);window.scrollTo(0,0);}
+function home(){document.getElementById('homeView').style.display='block';document.getElementById('article').style.display='none';document.title='جهان‌نما | دانشنامه جامع اطلاعات عمومی';history.replaceState(null,'',location.pathname);filter(current);window.scrollTo(0,0);}
+document.getElementById('q').addEventListener('input',()=>filter(current));document.getElementById('count').textContent=A.length+'+';render(A);if(location.hash)openArticle(location.hash.slice(1));
+</script></body></html>
