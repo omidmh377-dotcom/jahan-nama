@@ -6,130 +6,51 @@
     <title>جهان‌نما | دایرةالمعارف جامع اطلاعات عمومی</title>
     <meta name="description" content="جهان‌نما، مرجع کامل اطلاعات عمومی در مورد حیوانات، گیاهان، نجوم، فیزیک، تاریخ ایران و جهان، روانشناسی، هنر و مشاهیر.">
     
-    <!-- فونت فارسی وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     
     <style>
-        /* ===== متغیرهای رنگی و تنظیمات پایه ===== */
         :root {
-            --primary: #4f46e5;
-            --primary-light: #818cf8;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #e2e8f0;
-            
-            /* رنگ‌های اختصاصی دسته‌بندی‌ها */
-            --c-nature: #10b981;
-            --c-space: #8b5cf6;
-            --c-history: #f59e0b;
-            --c-psychology: #ec4899;
-            --c-culture: #ef4444;
-            --c-science: #06b6d4;
-            --c-people: #6366f1;
+            --primary: #4f46e5; --primary-light: #818cf8; --bg-body: #f8fafc;
+            --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+            --c-nature: #10b981; --c-space: #8b5cf6; --c-history: #f59e0b;
+            --c-psychology: #ec4899; --c-culture: #ef4444; --c-science: #06b6d4; --c-people: #6366f1;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.8; }
         a { text-decoration: none; color: inherit; }
 
-        /* ===== هدر شیشه‌ای (Glassmorphism) ===== */
+        /* هدر */
         header {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;
             box-shadow: 0 4px 20px rgba(0,0,0,0.03);
         }
-
         .header-top {
-            max-width: 1200px; margin: 0 auto;
-            padding: 15px 20px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 15px;
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
         }
-
-        .logo { 
-            font-size: 1.7rem; font-weight: 900; 
-            background: linear-gradient(45deg, var(--primary), var(--c-space));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: flex; align-items: center; gap: 8px; 
-        }
+        .logo { font-size: 1.7rem; font-weight: 900; background: linear-gradient(45deg, var(--primary), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .search-box { display: flex; align-items: center; background: #f1f5f9; border-radius: 30px; padding: 10px 20px; width: 100%; max-width: 450px; border: 1px solid var(--border); }
+        .search-box input { border: none; background: transparent; outline: none; width: 100%; font-family: inherit; font-size: 1rem; }
         
-        .search-box {
-            display: flex; align-items: center;
-            background: #f1f5f9; border-radius: 30px;
-            padding: 10px 20px; width: 100%; max-width: 450px;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .search-box:focus-within { border-color: var(--primary-light); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
-        .search-box input {
-            border: none; background: transparent; outline: none;
-            width: 100%; font-family: inherit; font-size: 1rem;
-        }
-
-        /* ===== منوی دسته‌بندی ===== */
-        .category-nav {
-            background: #fff;
-            border-bottom: 1px solid var(--border);
-            overflow-x: auto; white-space: nowrap;
-            padding: 12px 20px;
-        }
+        .category-nav { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; padding: 12px 20px; }
         .category-nav::-webkit-scrollbar { display: none; }
         .category-nav ul { display: flex; gap: 25px; max-width: 1200px; margin: 0 auto; }
-        .category-nav a { font-weight: 600; font-size: 0.95rem; color: var(--text-muted); transition: color 0.3s; }
-        .category-nav a:hover { color: var(--primary); }
-
-        /* ===== بخش قهرمان (Hero) ===== */
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4f46e5 100%);
-            color: white; text-align: center; padding: 100px 20px;
-            position: relative; overflow: hidden;
-        }
-        .hero::after {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100px;
-            background: linear-gradient(to top, var(--bg-body), transparent);
-        }
-        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 900; letter-spacing: -1px; }
-        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; opacity: 0.9; line-height: 2; }
-        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
-        .hero-stat h3 { font-size: 2rem; color: #818cf8; }
-        .hero-stat p { font-size: 0.9rem; opacity: 0.8; }
-
-        /* ===== بخش کارت‌های اطلاعاتی ===== */
+        .category-nav a { font-weight: 600; font-size: 0.95rem; color: var(--text-muted); cursor: pointer; }
+        
+        /* هیرو */
+        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4f46e5 100%); color: white; text-align: center; padding: 100px 20px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 900; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; opacity: 0.9; }
+        
+        /* بخش‌ها و کارت‌ها */
         .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
-        .section-title { font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-        .section-title::before { content: ''; width: 6px; height: 30px; background: var(--primary); border-radius: 4px; display: inline-block; }
-
-        .grid-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: all 0.4s ease;
-            display: flex; flex-direction: column;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        }
+        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 30px; border-right: 6px solid var(--primary); padding-right: 15px; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .card { background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-
-        .card-img-placeholder {
-            height: 160px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 4rem; color: white;
-            position: relative;
-        }
-        /* گرادیانت‌های زیبا برای پس‌زمینه کارت‌ها */
+        .card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
         .bg-nature { background: linear-gradient(135deg, #059669, #34d399); }
         .bg-space { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
         .bg-history { background: linear-gradient(135deg, #b45309, #fbbf24); }
@@ -137,281 +58,271 @@
         .bg-culture { background: linear-gradient(135deg, #b91c1c, #f87171); }
         .bg-science { background: linear-gradient(135deg, #0e7490, #22d3ee); }
         .bg-people { background: linear-gradient(135deg, #4338ca, #818cf8); }
-
         .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
-        
-        .card-badge {
-            font-size: 0.75rem; font-weight: 700; padding: 5px 12px;
-            border-radius: 20px; display: inline-block; margin-bottom: 15px;
-            background: #f1f5f9; color: var(--text-muted); width: fit-content;
-        }
-
-        .card-content h3 { font-size: 1.3rem; margin-bottom: 12px; font-weight: 700; }
+        .card-content h3 { font-size: 1.3rem; margin-bottom: 10px; }
         .card-content p { font-size: 0.95rem; color: var(--text-muted); flex-grow: 1; margin-bottom: 20px; }
+        .card-link { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
         
-        .card-link { font-weight: 700; color: var(--primary); font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
-        .card:hover .card-link { gap: 10px; transition: 0.3s; }
+        /* بخش تبلیغات */
+        .ad-banner { background: linear-gradient(to right, #fefce8, #fef3c7); border: 2px dashed #f59e0b; border-radius: 16px; text-align: center; padding: 40px; margin: 50px 0; color: #92400e; font-weight: 800; font-size: 1.1rem; }
 
-        /* ===== بخش تبلیغات ===== */
-        .ad-banner {
-            background: linear-gradient(to right, #fefce8, #fef3c7); 
-            border: 2px dashed #f59e0b;
-            border-radius: 16px; text-align: center; padding: 40px;
-            margin: 50px 0; color: #92400e; font-weight: 800; font-size: 1.1rem;
-            display: flex; flex-direction: column; align-items: center; gap: 10px;
-        }
+        /* بخش مقاله باز شده (Modal) */
+        #article-view { display: none; padding: 40px 20px; background: #fff; min-height: 80vh; }
+        .article-container { max-width: 800px; margin: 0 auto; }
+        .back-btn { display: inline-block; background: #f1f5f9; padding: 10px 20px; border-radius: 8px; font-weight: bold; margin-bottom: 30px; cursor: pointer; border: 1px solid var(--border); }
+        .back-btn:hover { background: #e2e8f0; }
+        .article-content h1 { font-size: 2.2rem; margin-bottom: 20px; color: var(--primary); }
+        .article-content p { margin-bottom: 20px; color: #334155; text-align: justify; font-size: 1.05rem; }
+        .article-content h2 { font-size: 1.5rem; margin: 30px 0 15px; color: #1e293b; }
 
-        /* ===== مقالات ویژه ===== */
-        .featured-posts { background: #fff; border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
-        .post-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
-        .post-item:last-child { border-bottom: none; }
-        .post-icon { width: 60px; height: 60px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
-        .post-info h4 { font-size: 1.2rem; margin-bottom: 5px; }
-        .post-info p { font-size: 0.9rem; color: var(--text-muted); }
-        .post-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 10px; }
-
-        /* ===== فوتر ===== */
-        footer {
-            background: #020617; color: #94a3b8;
-            padding: 60px 20px 30px; text-align: center; margin-top: 60px;
-            position: relative;
-        }
+        /* فوتر */
+        footer { background: #020617; color: #94a3b8; padding: 60px 20px 30px; text-align: center; }
         footer h2 { color: white; margin-bottom: 15px; font-size: 1.8rem; }
-        .footer-links { display: flex; justify-content: center; gap: 25px; margin-top: 30px; flex-wrap: wrap; margin-bottom: 40px; }
-        .footer-links a { color: #cbd5e1; transition: color 0.3s; font-weight: 500; }
-        .footer-links a:hover { color: var(--primary-light); }
-        
-        /* استایل اختصاصی نام شما */
-        .creator-credit {
-            border-top: 1px solid #1e293b;
-            padding-top: 25px;
-            margin-top: 20px;
-            font-size: 1rem;
-            display: flex; flex-direction: column; align-items: center; gap: 5px;
-        }
-        .creator-name {
-            font-size: 1.2rem; font-weight: 800; letter-spacing: 1px;
-            background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            direction: ltr; /* برای اینکه اسم انگلیسی درست نمایش داده شود */
-        }
+        .creator-credit { border-top: 1px solid #1e293b; padding-top: 25px; margin-top: 20px; font-size: 1rem; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .creator-name { font-size: 1.2rem; font-weight: 800; background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; direction: ltr; }
 
-        /* ===== ریسپانسیو ===== */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
-            .hero-stats { flex-direction: column; gap: 20px; }
-            .header-top { flex-direction: column; align-items: stretch; }
-            .search-box { max-width: 100%; }
-            .featured-posts { padding: 20px; }
+            .header-top { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
-    <!-- هدر -->
-    <header>
-        <div class="header-top">
-            <div class="logo">🌍 جهان‌نما</div>
-            <div class="search-box">
-                <span style="margin-left: 10px; color: #64748b; font-size: 1.2rem;">🔍</span>
-                <input type="text" placeholder="به دنبال چه اطلاعاتی هستید؟ (مثلاً: سیاه‌چاله، کوروش، هوش مصنوعی)">
+    <!-- بخش اصلی سایت -->
+    <div id="main-view">
+        <header>
+            <div class="header-top">
+                <div class="logo" onclick="goHome()">🌍 جهان‌نما</div>
+                <div class="search-box">
+                    <span style="margin-left: 10px; color: #64748b;">🔍</span>
+                    <input type="text" placeholder="جستجو در جهان‌نما...">
+                </div>
             </div>
-        </div>
-        <nav class="category-nav">
-            <ul>
-                <li><a href="#">خانه</a></li>
-                <li><a href="#">طبیعت و کیهان</a></li>
-                <li><a href="#">تاریخ و تمدن</a></li>
-                <li><a href="#">علم و فناوری</a></li>
-                <li><a href="#">روانشناسی و انسان</a></li>
-                <li><a href="#">فرهنگ و هنر</a></li>
-            </ul>
-        </nav>
-    </header>
+            <nav class="category-nav">
+                <ul>
+                    <li><a onclick="goHome()">خانه</a></li>
+                    <li><a onclick="openArticle('wildlife')">طبیعت و کیهان</a></li>
+                    <li><a onclick="openArticle('history-iran')">تاریخ و تمدن</a></li>
+                    <li><a onclick="openArticle('physics')">علم و فناوری</a></li>
+                </ul>
+            </nav>
+        </header>
 
-    <!-- بخش معرفی -->
-    <section class="hero">
-        <h1>به دایرةالمعارف جهان‌نما خوش آمدید</h1>
-        <p>در اینجا مرزهای دانش را در می‌نوردیم؛ از عمق اقیانوس‌ها و اسرار کهکشان‌ها تا تاریخ پرفراز و نشیب بشریت، روانشناسی ذهن و شگفتی‌های علم مدرن.</p>
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <h3>+۵۰۰</h3>
-                <p>مقاله جامع</p>
-            </div>
-            <div class="hero-stat">
-                <h3>۹</h3>
-                <p>دسته‌بندی اصلی</p>
-            </div>
-            <div class="hero-stat">
-                <h3>۲۴/۷</h3>
-                <p>به‌روزرسانی</p>
-            </div>
-        </div>
-    </section>
+        <section class="hero">
+            <h1>به دایرةالمعارف جهان‌نما خوش آمدید</h1>
+            <p>در اینجا مرزهای دانش را در می‌نوردیم؛ از عمق اقیانوس‌ها تا اسرار کهکشان‌ها، تاریخ بشریت و روانشناسی ذهن.</p>
+        </section>
 
-    <div class="container">
-        
-        <!-- بخش اول: طبیعت و کیهان -->
-        <div class="section-header">
+        <div class="container">
             <h2 class="section-title">طبیعت و کیهان</h2>
-        </div>
-        <div class="grid-cards" style="margin-bottom: 50px;">
-            <div class="card">
-                <div class="card-img-placeholder bg-nature">🦁</div>
-                <div class="card-content">
-                    <span class="card-badge">زیست‌شناسی</span>
-                    <h3>حیات وحش و جانوران</h3>
-                    <p>کاوش در دنیای گونه‌های نادر، رفتارهای پیچیده حیوانات، شکارچیان قهار و اکوسیستم‌های شگفت‌انگیز کره زمین.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
+            <div class="grid-cards">
+                <div class="card" onclick="openArticle('wildlife')">
+                    <div class="card-img bg-nature">🦁</div>
+                    <div class="card-content">
+                        <h3>حیات وحش و جانوران</h3>
+                        <p>کاوش در دنیای گونه‌های نادر، رفتارهای پیچیده حیوانات و اکوسیستم‌های شگفت‌انگیز.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
+                </div>
+                <div class="card" onclick="openArticle('plants')">
+                    <div class="card-img bg-nature">🌿</div>
+                    <div class="card-content">
+                        <h3>دنیای شگفت‌انگیز گیاهان</h3>
+                        <p>از خواص درمانی گیاهان دارویی تا رازهای بقای درختان کهنسال.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
+                </div>
+                <div class="card" onclick="openArticle('space')">
+                    <div class="card-img bg-space">🪐</div>
+                    <div class="card-content">
+                        <h3>ستاره‌ها و کیهان</h3>
+                        <p>سفری به اعماق فضا؛ از منظومه شمسی تا اسرار سیاه‌چاله‌ها.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-nature">🌿</div>
-                <div class="card-content">
-                    <span class="card-badge">گیاهشناسی</span>
-                    <h3>دنیای شگفت‌انگیز گیاهان</h3>
-                    <p>از خواص درمانی گیاهان دارویی تا رازهای بقای درختان کهنسال و نقش حیاتی آن‌ها در چرخه حیات.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-space">🪐</div>
-                <div class="card-content">
-                    <span class="card-badge">نجوم و اخترفیزیک</span>
-                    <h3>ستاره‌ها، سیارات و کیهان</h3>
-                    <p>سفری به اعماق فضا؛ از منظومه شمسی و کهکشان راه شیری تا اسرار سیاه‌چاله‌ها و ماده تاریک.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
-                </div>
-            </div>
-        </div>
 
-        <!-- جایگاه تبلیغات -->
-        <div class="ad-banner">
-            <span>✨ این مکان متعلق به تبلیغات شماست ✨</span>
-            <span style="font-size: 0.9rem; font-weight: normal;">(برای قرار دادن عکس، این تگ‌ها را با تگ img جایگزین کنید)</span>
-        </div>
+            <div class="ad-banner">
+                ✨ فضای تبلیغاتی شما (برای تغییر، کد index.html را ویرایش کنید) ✨
+            </div>
 
-        <!-- بخش دوم: تاریخ و فرهنگ -->
-        <div class="section-header">
-            <h2 class="section-title">تاریخ، فرهنگ و جامعه</h2>
-        </div>
-        <div class="grid-cards" style="margin-bottom: 50px;">
-            <div class="card">
-                <div class="card-img-placeholder bg-history">🏛️</div>
-                <div class="card-content">
-                    <span class="card-badge">تاریخ ایران</span>
-                    <h3>تمدن‌های باستانی ایران</h3>
-                    <p>از شکوه هخامنشیان و کتیبه‌های داریوش، تا هنر و معماری بی‌نظیر ساسانیان و تاریخ معاصر ایران.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
+            <h2 class="section-title">تاریخ و جامعه</h2>
+            <div class="grid-cards">
+                <div class="card" onclick="openArticle('history-iran')">
+                    <div class="card-img bg-history">🏛️</div>
+                    <div class="card-content">
+                        <h3>تمدن‌های باستانی ایران</h3>
+                        <p>از شکوه هخامنشیان و کتیبه‌های داریوش تا هنر و معماری بی‌نظیر ساسانیان.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
+                </div>
+                <div class="card" onclick="openArticle('history-world')">
+                    <div class="card-img bg-history">🌍</div>
+                    <div class="card-content">
+                        <h3>رویدادهای مهم جهانی</h3>
+                        <p>مروری بر جنگ‌های جهانی، انقلاب‌های صنعتی و تحولات سیاسی قرن بیستم.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
+                </div>
+                <div class="card" onclick="openArticle('culture')">
+                    <div class="card-img bg-culture">🎭</div>
+                    <div class="card-content">
+                        <h3>هنر و ادبیات</h3>
+                        <p>آشنایی با شاهنامه فردوسی، موسیقی کلاسیک و بزرگترین شاعران جهان.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-history">🌍</div>
-                <div class="card-content">
-                    <span class="card-badge">تاریخ جهان</span>
-                    <h3>رویدادهای مهم جهانی</h3>
-                    <p>مروری بر جنگ‌های جهانی، انقلاب‌های صنعتی، امپراتوری‌های بزرگ و تحولات سیاسی قرن بیستم.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-culture">🎭</div>
-                <div class="card-content">
-                    <span class="card-badge">هنر و ادبیات</span>
-                    <h3>شاهکارهای فرهنگی</h3>
-                    <p>آشنایی با سبک‌های نقاشی، موسیقی کلاسیک، شاهنامه فردوسی و بزرگترین شاعران و نویسندگان جهان.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
-                </div>
-            </div>
-        </div>
 
-        <!-- بخش سوم: علم و انسان -->
-        <div class="section-header">
-            <h2 class="section-title">علم، انسان و روانشناسی</h2>
-        </div>
-        <div class="grid-cards" style="margin-bottom: 50px;">
-            <div class="card">
-                <div class="card-img-placeholder bg-psychology">🧠</div>
-                <div class="card-content">
-                    <span class="card-badge">روانشناسی</span>
-                    <h3>ذهن، رفتار و اخلاق</h3>
-                    <p>شناخت عمیق مغز انسان، نظریه‌های فروید و یونگ، هوش هیجانی و مبانی فلسفه اخلاقیات.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
+            <h2 class="section-title">علم و انسان</h2>
+            <div class="grid-cards">
+                <div class="card" onclick="openArticle('psychology')">
+                    <div class="card-img bg-psychology">🧠</div>
+                    <div class="card-content">
+                        <h3>روانشناسی و اخلاق</h3>
+                        <p>شناخت مغز انسان، نظریه‌های فروید و یونگ و مبانی فلسفه اخلاقیات.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
                 </div>
-            </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-science">🔬</div>
-                <div class="card-content">
-                    <span class="card-badge">فیزیک و شیمی</span>
-                    <h3>قوانین حاکم بر جهان</h3>
-                    <p>از نسبیت انیشتین و مکانیک کوانتومی تا جدول تناوبی عناصر و شگفتی‌های دنیای مولکول‌ها.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
+                <div class="card" onclick="openArticle('physics')">
+                    <div class="card-img bg-science">🔬</div>
+                    <div class="card-content">
+                        <h3>فیزیک و قوانین جهان</h3>
+                        <p>از نسبیت انیشتین تا مکانیک کوانتومی و شگفتی‌های دنیای مولکول‌ها.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
                 </div>
-            </div>
-            <div class="card">
-                <div class="card-img-placeholder bg-people">👨‍💻</div>
-                <div class="card-content">
-                    <span class="card-badge">فناوری و مشاهیر</span>
-                    <h3>هوش مصنوعی و بزرگان علم</h3>
-                    <p>آینده فناوری، هوش مصنوعی، و زندگی‌نامه دانشمندانی مثل نیوتن، تسلا و داوینچی.</p>
-                    <a href="#" class="card-link">مشاهده مقالات ←</a>
+                <div class="card" onclick="openArticle('people')">
+                    <div class="card-img bg-people">👨‍💻</div>
+                    <div class="card-content">
+                        <h3>مشاهیر و فناوری</h3>
+                        <p>زندگی‌نامه دانشمندانی مثل نیوتن و تسلا، و آینده هوش مصنوعی.</p>
+                        <span class="card-link">مشاهده مقاله ←</span>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <!-- بخش مقالات ویژه -->
-        <div class="section-header">
-            <h2 class="section-title">تازه‌ترین دانستنی‌ها</h2>
-        </div>
-        <div class="featured-posts">
-            <div class="post-item">
-                <div class="post-icon">🌌</div>
-                <div class="post-info">
-                    <h4>آیا ما در جهان تنها هستیم؟ (معادله دریک)</h4>
-                    <p>بررسی علمی احتمال وجود حیات هوشمند در کهکشان‌های دیگر و چالش‌های کشف آن‌ها.</p>
-                    <div class="post-meta">دسته‌بندی: نجوم | زمان مطالعه: ۵ دقیقه</div>
-                </div>
-            </div>
-            <div class="post-item">
-                <div class="post-icon">🏺</div>
-                <div class="post-info">
-                    <h4>رازهای کشف شده از تمدن سوخته سیستان</h4>
-                    <p>نگاهی به یکی از شگفت‌انگیزترین تمدن‌های باستانی ایران و شهر سوخته با فناوری‌های عجیبش.</p>
-                    <div class="post-meta">دسته‌بندی: تاریخ | زمان مطالعه: ۷ دقیقه</div>
-                </div>
-            </div>
-            <div class="post-item">
-                <div class="post-icon">🧬</div>
-                <div class="post-info">
-                    <h4>چگونه ژنتیک بر رفتار و شخصیت ما اثر می‌گذارد؟</h4>
-                    <p>تعامل پیچیده بین ژن‌ها و محیط زیست در شکل‌گیری شخصیت انسان مدرن.</p>
-                    <div class="post-meta">دسته‌بندی: روانشناسی | زمان مطالعه: ۴ دقیقه</div>
-                </div>
-            </div>
-        </div>
-
     </div>
 
-    <!-- فوتر (شامل نام شما) -->
+    <!-- بخش نمایش مقاله (به صورت مخفی) -->
+    <div id="article-view">
+        <div class="article-container">
+            <span class="back-btn" onclick="goHome()">← بازگشت به صفحه اصلی</span>
+            <div id="article-content" class="article-content">
+                <!-- محتوا اینجا بارگذاری می‌شود -->
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
     <footer>
         <h2>جهان‌نما</h2>
         <p>پنجره‌ای جامع به سوی دانستنی‌ها، فرهنگ و شگفتی‌های بی‌پایان دنیای اطراف ما.</p>
-        
-        <div class="footer-links">
-            <a href="#">درباره جهان‌نما</a>
-            <a href="#">تماس با ما</a>
-            <a href="#">قوانین و مقررات</a>
-            <a href="#">حریم خصوصی</a>
-        </div>
-        
         <div class="creator-credit">
             <span>طراحی، توسعه و مدیریت محتوا:</span>
-            <!-- اسم شما اینجاست -->
             <span class="creator-name">Omid Motavalli Habibi</span>
             <span style="font-size: 0.8rem; margin-top: 10px; color: #64748b;">تمامی حقوق محفوظ است © ۲۰۲۴</span>
         </div>
     </footer>
+
+    <!-- اسکریپت جادویی برای باز کردن مقالات -->
+    <script>
+        // دیتابیس مقالات (اطلاعات همه ۹ کارت اینجاست)
+        const articles = {
+            'wildlife': `
+                <h1>شگفتی‌های حیات وحش</h1>
+                <p>کره زمین خانه میلیون‌ها گونه جانوری است که هر کدام سازگاری‌های منحصر به فردی برای بقا در محیط خود دارند. از اعماق تاریک اقیانوس‌ها تا قله‌های یخ‌زده، حیات وحش همواره منبع الهام و شگفتی برای انسان بوده است.</p>
+                <h2>۱. شکارچیان قهار و استراتژی‌های بقا</h2>
+                <p>در دنیای حیوانات، بقا به معنای شکار کردن یا شکار نشدن است. حیواناتی مانند شیر و پلنگ با استفاده از قدرت بدنی و کمین کردن، شکار می‌کنند. در مقابل، حیواناتی مثل آهو با سرعت بالا از خود دفاع می‌کنند. این تعادل دقیق، چرخه طبیعی زندگی را حفظ می‌کند.</p>
+                <h2>۲. هوش و رفتارهای پیچیده اجتماعی</h2>
+                <p>برخی از حیوانات هوش بسیار بالایی دارند. دلفین‌ها و شامپانزه‌ها نه تنها از ابزار استفاده می‌کنند، بلکه توانایی یادگیری زبان‌های نمادین را نیز دارند. حیواناتی مانند مورچه‌ها در جوامع بسیار منظمی زندگی می‌کنند.</p>
+            `,
+            'plants': `
+                <h1>دنیای شگفت‌انگیز گیاهان</h1>
+                <p>گیاهان ستون فقرات حیات روی زمین هستند. آن‌ها با فتوسنتز، اکسیژنی که ما تنفس می‌کنیم را تولید می‌کنند و منبع اصلی غذای تمام زنجیره‌های غذایی هستند.</p>
+                <h2>۱. گیاهان دارویی</h2>
+                <p>از هزاران سال پیش، انسان‌ها از گیاهان برای درمان بیماری‌ها استفاده می‌کردند. گیاهانی مانند آلوئه‌ورا برای التیام سوختگی و زعفران برای بهبود خلق‌وخو کاربرد داشته‌اند. امروزه علم مدرن بسیاری از این خواص را تایید کرده است.</p>
+                <h2>۲. درختان کهنسال</h2>
+                <p>برخی درختان هزاران سال عمر می‌کنند. درختان سکویا در کالیفرنیا از بلندترین موجودات زنده روی زمین هستند و می‌توانند آتش‌سوزی‌های شدید را پشت سر بگذارند.</p>
+            `,
+            'space': `
+                <h1>ستاره‌ها و کیهان</h1>
+                <p>کیهان با وسعتی فراتر از تصور، خانه میلیاردها کهکشان است. کهکشان راه شیری ما تنها یکی از این جزایر کیهانی است که در آن بیش از ۱۰۰ میلیارد ستاره می‌درخشد.</p>
+                <h2>۱. سیاه‌چاله‌ها</h2>
+                <p>سیاه‌چاله‌ها مناطقی از فضا هستند که گرانش آن‌ها به قدری قوی است که هیچ چیز، حتی نور هم نمی‌تواند از آن‌ها فرار کند. آن‌ها زمانی تشکیل می‌شوند که ستاره‌های بسیار پرجرم در پایان عمر خود منفجر می‌شوند.</p>
+                <h2>۲. جستجوی حیات فرازمینی</h2>
+                <p>با کشف سیارات خارج از منظومه شمسی (Exoplanets)، دانشمندان به دنبال سیاراتی در "منطقه قابل سکونت" هستند؛ جایی که آب مایع می‌تواند وجود داشته باشد و شاید میزبان حیات باشد.</p>
+            `,
+            'history-iran': `
+                <h1>تمدن‌های باستانی ایران</h1>
+                <p>ایران زمین با تاریخی چند هزار ساله، یکی از گهواره‌های تمدن بشری است. از تمدن شهر سوخته در سیستان تا امپراتوری‌های بزرگ، این سرزمین همواره پل ارتباطی شرق و غرب بوده است.</p>
+                <h2>۱. امپراتوری هخامنشی</h2>
+                <p>کوروش بزرگ با پایه‌گذاری این امپراتوری، برای اولین بار در تاریخ، منشور حقوق بشر را به ثبت رساند. تخت جمشید، پایتخت باشکوه آن‌ها، نشان‌دهنده هنر و معماری بی‌نظیر ایرانیان باستان است.</p>
+                <h2>۲. دوران ساسانیان</h2>
+                <p>ساسانیان آخرین امپراتوری ایران پیش از اسلام بودند. آن‌ها در علم، معماری (مانند طاق کسری) و ادبیات پیشرفت‌های چشمگیری داشتند و بر گسترش آیین زرتشتی تاکید کردند.</p>
+            `,
+            'history-world': `
+                <h1>رویدادهای مهم جهانی</h1>
+                <p>تاریخ جهان پر از فراز و نشیب‌هایی است که مسیر بشریت را برای همیشه تغییر داده‌اند. از اختراع چاپ تا انقلاب‌های صنعتی و دیجیتالی.</p>
+                <h2>جنگ‌های جهانی</h2>
+                <p>جنگ جهانی اول و دوم بزرگترین درگیری‌های تاریخ بشر بودند که مرزهای سیاسی جهان را تغییر دادند و باعث پیشرفت‌های سریع در فناوری و پزشکی شدند، اما هزینه‌های انسانی جبران‌ناپذیری بر جای گذاشتند.</p>
+                <h2>عصر فضا</h2>
+                <p>رقابت فضایی بین آمریکا و شوروی در قرن بیستم منجر به فرود انسان روی ماه شد و آغازگر کاوش‌های مدرن ما در فضا بود.</p>
+            `,
+            'culture': `
+                <h1>هنر و ادبیات</h1>
+                <p>هنر زبان مشترک بشریت است. از نقاشی‌های غارنشینان تا شاهکارهای رنسانس، انسان همواره تلاش کرده احساسات و اندیشه‌های خود را از طریق هنر بیان کند.</p>
+                <h2>شاهنامه فردوسی</h2>
+                <p>حکیم ابوالقاسم فردوسی، با سرودن شاهنامه، نه تنها بزرگترین اثر حماسی ایران را خلق کرد، بلکه با زنده نگه داشتن زبان فارسی، نقش بی‌بدیلی در حفظ هویت ملی ایرانیان ایفا کرد.</p>
+                <h2>موسیقی کلاسیک</h2>
+                <p>آهنگسازانی مانند بتهوون و موتسارت با خلق سمفونی‌های جاودانه، ساختارهای پیچیده‌ای از صدا و احساس را به وجود آوردند که قرن‌ها بعد هنوز الهام‌بخش هستند.</p>
+            `,
+            'psychology': `
+                <h1>روانشناسی و اخلاق</h1>
+                <p>ذهن انسان پیچیده‌ترین ساختار شناخته شده در کائنات است. روانشناسی تلاش می‌کند تا رفتار، افکار و احساسات ما را درک کند.</p>
+                <h2>نظریه‌های فروید و یونگ</h2>
+                <p>زیگموند فروید با معرفی مفاهیمی مثل ناخودآگاه و رویاها، انقلابی در روانشناسی ایجاد کرد. کارل یونگ نیز با معرفی "ناخودآگاه جمعی" و کهن‌الگوها، لایه‌های عمیق‌تری از روان انسان را کشف کرد.</p>
+                <h2>اخلاقیات</h2>
+                <p>فلسفه اخلاق به دنبال پاسخ به این سوال است که "چه کاری درست است؟". از نظریه وظیفه‌گرایی کانت تا فایده‌گرایی، انسان همواره در پی یافتن اصولی برای زندگی بهتر در کنار دیگران بوده است.</p>
+            `,
+            'physics': `
+                <h1>فیزیک و قوانین جهان</h1>
+                <p>فیزیک زبان ریاضی جهان است. این علم به بررسی از کوچکترین ذرات زیراتمی تا بزرگترین کهکشان‌ها می‌پردازد.</p>
+                <h2>نسبیت انیشتین</h2>
+                <p>آلبرت انیشتین با نظریه نسبیت، درک ما از زمان و فضا را برای همیشه تغییر داد. او نشان داد که گرانش در واقع انحنای فضا-زمان در اثر جرم است.</p>
+                <h2>مکانیک کوانتومی</h2>
+                <p>در دنیای ذرات بسیار کوچک، قوانین عجیب مکانیک کوانتومی حاکم است. پدیده‌هایی مانند "درهم‌تنیدگی کوانتومی" نشان می‌دهند که دو ذره می‌توانند بدون توجه به فاصله، با هم در ارتباط باشند که پایه‌ای برای فناوری‌های آینده مثل کامپیوترهای کوانتومی است.</p>
+            `,
+            'people': `
+                <h1>مشاهیر و فناوری</h1>
+                <p>پیشرفت بشریت مدیون ذهن‌های خلاقی است که جسورانه به دنبال کشف ناشناخته‌ها رفتند.</p>
+                <h2>نیکولا تسلا</h2>
+                <p>تسلا یکی از بزرگترین مخترعان تاریخ است. او پایه‌گذار سیستم جریان متناوب (AC) است که امروزه برق خانه‌های ما را تامین می‌کند. او رویای انتقال بی‌سیم انرژی را در سر داشت.</p>
+                <h2>هوش مصنوعی</h2>
+                <p>امروزه ما در عصر هوش مصنوعی زندگی می‌کنیم. سیستم‌هایی که می‌توانند یاد بگیرند، تحلیل کنند و خلاقیت نشان دهند. این فناوری در حال تغییر تمام جنبه‌های زندگی انسان از پزشکی تا هنر است.</p>
+            `
+        };
+
+        // تابع باز کردن مقاله
+        function openArticle(id) {
+            // پنهان کردن صفحه اصلی
+            document.getElementById('main-view').style.display = 'none';
+            // نمایش صفحه مقاله
+            document.getElementById('article-view').style.display = 'block';
+            // قرار دادن محتوای مقاله داخل صفحه
+            document.getElementById('article-content').innerHTML = articles[id];
+            // اسکرول به بالای صفحه
+            window.scrollTo(0, 0);
+        }
+
+        // تابع بازگشت به خانه
+        function goHome() {
+            document.getElementById('article-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    </script>
 
 </body>
 </html>
